@@ -1,0 +1,62 @@
+﻿[2026-03-18 16:20:11] [INFO] Utility started.
+[2026-03-18 16:21:24] [INFO] Utility started.
+[2026-03-18 16:21:57] [INFO] Action started: Настроить Git-адрес репозитория
+[2026-03-18 16:21:58] [INFO] Action completed: Настроить Git-адрес репозитория
+[2026-03-18 16:22:28] [INFO] Action started: Show config
+[2026-03-18 16:22:32] [INFO] Action started: Показать конфигурацию
+[2026-03-18 16:22:32] [INFO] Action completed: Показать конфигурацию
+[2026-03-18 16:22:42] [INFO] Action completed: Show config
+[2026-03-18 16:22:51] [INFO] Action started: Сбросить конфиг
+[2026-03-18 16:22:51] [INFO] Action completed: Сбросить конфиг
+[2026-03-18 16:32:02] [INFO] Utility started.
+[2026-03-18 16:32:02] [INFO] Utility finished by user.
+[2026-03-18 16:32:15] [INFO] Utility started.
+[2026-03-18 16:32:15] [INFO] Utility finished by user.
+[2026-03-18 16:34:00] [INFO] Utility started.
+[2026-03-18 16:39:37] [INFO] Utility started.
+[2026-03-18 16:41:26] [INFO] Utility started.
+[2026-03-18 16:46:12] [INFO] Utility started.
+[2026-03-18 16:46:13] [ERROR] Fatal error: Ausnahme beim Aufrufen von "SetCursorPosition" mit 2 Argument(en):  "Das Handle ist ungültig.
+"
+[2026-03-18 16:46:41] [INFO] Utility started.
+[2026-03-18 16:46:41] [INFO] Utility finished by user.
+[2026-03-18 16:47:19] [INFO] Utility started.
+[2026-03-18 16:47:58] [INFO] Utility finished by user.
+[2026-03-18 21:33:05] [INFO] Utility started.
+[2026-03-18 21:33:05] [INFO] Utility finished by user.
+[2026-03-18 21:34:40] [INFO] Utility started.
+[2026-03-18 21:35:30] [INFO] Utility finished by user.
+[2026-03-18 22:25:55] [INFO] Utility started.
+[2026-03-18 22:26:04] [INFO] Action started: Скан и автоконфигурация
+[2026-03-18 22:26:04] [INFO] Action completed: Скан и автоконфигурация
+[2026-03-18 22:42:23] [INFO] Utility started.
+[2026-03-18 22:42:52] [INFO] Action started: Скан и автоконфигурация
+[2026-03-18 22:42:52] [INFO] Action completed: Скан и автоконфигурация
+[2026-03-18 22:43:10] [INFO] Action started: Scan and autoconfigure
+[2026-03-18 22:43:11] [INFO] Action started: Скан и автоконфигурация
+[2026-03-18 22:43:11] [INFO] Action completed: Скан и автоконфигурация
+[2026-03-18 22:43:22] [INFO] Action completed: Scan and autoconfigure
+[2026-03-18 22:43:30] [INFO] Utility finished by user.
+[2026-03-18 22:44:04] [INFO] Utility started.
+[2026-03-18 22:44:25] [INFO] Action started: Generate all map files
+[2026-03-18 22:44:25] [INFO] Generated C:\Projects\CLIPS\ProjectOpsUtility\output\TREE.txt
+[2026-03-18 22:44:25] [INFO] Generated C:\Projects\CLIPS\ProjectOpsUtility\output\FILEMAP.md
+[2026-03-18 22:44:25] [INFO] Generated C:\Projects\CLIPS\ProjectOpsUtility\output\PROJECT_INFO.md
+[2026-03-18 22:44:25] [INFO] Generated C:\Projects\CLIPS\ProjectOpsUtility\output\ASSISTANT_GUIDE.md
+[2026-03-18 22:44:25] [INFO] Generated C:\Projects\CLIPS\ProjectOpsUtility\output\TODO_PROJECT.md
+[2026-03-18 22:44:25] [INFO] Action completed: Generate all map files
+[2026-03-18 22:44:35] [INFO] Action started: Environment diagnostics
+[2026-03-18 22:44:35] [INFO] Action completed: Environment diagnostics
+[2026-03-18 22:45:00] [INFO] Action started: Codex environment diagnostics
+[2026-03-18 22:45:00] [INFO] Action completed: Codex environment diagnostics
+[2026-03-18 22:45:11] [INFO] Action started: Start Codex CLI
+[2026-03-18 22:45:11] [INFO] Start Codex CLI using command: codex
+[2026-03-18 22:45:11] [INFO] Action completed: Start Codex CLI
+[2026-03-18 22:45:24] [INFO] Action started: Open project folder
+[2026-03-18 22:45:24] [INFO] Open project folder: C:\Users\ostol\ProjectOpsUtility
+[2026-03-18 22:45:24] [INFO] Action completed: Open project folder
+[2026-03-18 22:46:00] [INFO] Action started: Open Codex config
+[2026-03-18 22:46:00] [INFO] Open Codex config: C:\Users\ostol\.codex\config.toml
+[2026-03-18 22:46:00] [INFO] Action completed: Open Codex config
+[2026-03-18 22:47:01] [INFO] Action started: Скан и автоконфигурация
+[2026-03-18 22:47:01] [INFO] Action completed: Скан и автоконфигурация

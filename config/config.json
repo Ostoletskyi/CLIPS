@@ -1,0 +1,21 @@
+﻿{
+    "ProjectPath":  "C:\\Projects\\CLIPS\\ProjectOpsUtility",
+    "GitRemoteUrl":  "https://github.com/Ostoletskyi/CLIPS",
+    "DefaultBranch":  "clip0001",
+    "ConflictStrategy":  "ours",
+    "CodexCommand":  "codex",
+    "IgnoreFolders":  [
+                          ".git",
+                          "node_modules",
+                          "bin",
+                          "obj",
+                          "dist",
+                          "build",
+                          ".vs",
+                          ".idea",
+                          ".vscode"
+                      ],
+    "LogPath":  "C:\\Projects\\CLIPS\\ProjectOpsUtility\\logs",
+    "ConfirmSafeOperations":  true,
+    "AutoFetchBeforeGitAnalysis":  true
+}
