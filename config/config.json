@@ -1,0 +1,21 @@
+﻿{
+    "ProjectPath":  "C:\\Projects\\CLIPS\\ProjectOpsUtility\\Afrika - Ave Matanga",
+    "GitRemoteUrl":  "https://github.com/Ostoletskyi/CLIPS",
+    "DefaultBranch":  "Clip0002",
+    "ConflictStrategy":  "ours",
+    "CodexCommand":  "codex",
+    "IgnoreFolders":  [
+                          ".git",
+                          "node_modules",
+                          "bin",
+                          "obj",
+                          "dist",
+                          "build",
+                          ".vs",
+                          ".idea",
+                          ".vscode"
+                      ],
+    "LogPath":  "C:\\Projects\\CLIPS\\ProjectOpsUtility\\Afrika - Ave Matanga\\logs",
+    "ConfirmSafeOperations":  true,
+    "AutoFetchBeforeGitAnalysis":  true
+}
