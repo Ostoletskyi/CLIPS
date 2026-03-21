@@ -69,6 +69,7 @@
     <Compile Include="Assets\Scripts\Core\MusicPlayerController.cs" />
     <Compile Include="Assets\Scripts\Core\SlidingDoorController.cs" />
     <Compile Include="Assets\Scripts\Core\EmissionReactive.cs" />
+    <Compile Include="Assets\Scripts\Core\ClipPostProcessController.cs" />
     <Compile Include="Assets\Scripts\Core\AudioReactiveController.cs" />
     <Compile Include="Assets\Scripts\Core\ClipCinematicDirector.cs" />
     <Compile Include="Assets\Scripts\Core\BeatPulse.cs" />

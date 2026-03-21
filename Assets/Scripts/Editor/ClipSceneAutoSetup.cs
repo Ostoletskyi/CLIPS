@@ -34,6 +34,7 @@ public static class ClipSceneAutoSetup
         SpeakerVisualBuilder speakerBuilder = EnsureComponent<SpeakerVisualBuilder>(beatCube);
         CorridorFlyCamera flyCamera = EnsureComponent<CorridorFlyCamera>(mainCamera.gameObject);
         FlightSpeedRuntimeUI speedUi = EnsureComponent<FlightSpeedRuntimeUI>(mainCamera.gameObject);
+        ClipPostProcessController postProcess = EnsureComponent<ClipPostProcessController>(mainCamera.gameObject);
         InfiniteTunnelController tunnel = EnsureComponent<InfiniteTunnelController>(clipRoot);
         OrbFieldController orbField = EnsureComponent<OrbFieldController>(clipRoot);
         FlightSequenceController sequence = EnsureComponent<FlightSequenceController>(clipRoot);
@@ -54,7 +55,7 @@ public static class ClipSceneAutoSetup
         if (beatPulse != null) beatPulse.enabled = false;
         RemovePersistentCalls(beatManager, "onBeat", beatPulse, nameof(BeatPulse.Pulse));
 
-        ConfigureCamera(mainCamera, flyCamera, speedUi);
+        ConfigureCamera(mainCamera, flyCamera, speedUi, postProcess);
         ConfigureTunnel(mainCamera.transform, tunnel);
         ConfigureOrbField(mainCamera.transform, orbField);
         ConfigureSequence(audioReactive.audioSource, flyCamera, tunnel, clipRoot.transform, sequence);
@@ -75,6 +76,7 @@ public static class ClipSceneAutoSetup
         EditorUtility.SetDirty(beatManager);
         EditorUtility.SetDirty(flyCamera);
         EditorUtility.SetDirty(speedUi);
+        EditorUtility.SetDirty(postProcess);
         EditorUtility.SetDirty(tunnel);
         EditorUtility.SetDirty(orbField);
         EditorUtility.SetDirty(sequence);
@@ -90,7 +92,7 @@ public static class ClipSceneAutoSetup
         return component != null ? component : Undo.AddComponent<T>(gameObject);
     }
 
-    private static void ConfigureCamera(Camera cameraComponent, CorridorFlyCamera flyCamera, FlightSpeedRuntimeUI speedUi)
+    private static void ConfigureCamera(Camera cameraComponent, CorridorFlyCamera flyCamera, FlightSpeedRuntimeUI speedUi, ClipPostProcessController postProcess)
     {
         Undo.RecordObject(cameraComponent, "Configure Camera");
         Undo.RecordObject(cameraComponent.transform, "Configure Camera Transform");
@@ -125,6 +127,24 @@ public static class ClipSceneAutoSetup
         speedUi.toggleKey = KeyCode.H;
         speedUi.speedRange = new Vector2(1.5f, 12f);
         speedUi.panelRect = new Rect(18f, 18f, 320f, 82f);
+
+        Undo.RecordObject(postProcess, "Configure Camera Post FX");
+        postProcess.targetCamera = cameraComponent;
+        postProcess.enableRoundedCorners = true;
+        postProcess.vignetteIntensity = 0.34f;
+        postProcess.vignetteSmoothness = 0.78f;
+        postProcess.enableBloom = true;
+        postProcess.bloomIntensity = 0.78f;
+        postProcess.bloomThreshold = 1.05f;
+        postProcess.bloomScatter = 0.76f;
+        postProcess.enableBokeh = true;
+        postProcess.focusDistance = 8f;
+        postProcess.aperture = 18f;
+        postProcess.focalLength = 62f;
+        postProcess.bladeCount = 6;
+        postProcess.bladeCurvature = 0.72f;
+        postProcess.bladeRotation = 18f;
+        postProcess.Apply();
     }
 
     private static void ConfigureTunnel(Transform cameraTransform, InfiniteTunnelController tunnel)

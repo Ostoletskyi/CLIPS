@@ -72,10 +72,7 @@ public class OrbFieldController : MonoBehaviour
 
     private void Awake()
     {
-        if (followTarget == null && Camera.main != null)
-        {
-            followTarget = Camera.main.transform;
-        }
+        ResolveFollowTarget();
 
         if (colorPalette == null || colorPalette.colorKeys == null || colorPalette.colorKeys.Length == 0)
         {
@@ -87,6 +84,7 @@ public class OrbFieldController : MonoBehaviour
 
     public void ForceRebuild()
     {
+        ResolveFollowTarget();
         BuildField();
     }
 
@@ -113,6 +111,7 @@ public class OrbFieldController : MonoBehaviour
 
     private void Update()
     {
+        ResolveFollowTarget();
         if (followTarget == null)
         {
             return;
@@ -128,6 +127,12 @@ public class OrbFieldController : MonoBehaviour
 
     private void BuildField()
     {
+        ResolveFollowTarget();
+        if (followTarget == null)
+        {
+            return;
+        }
+
         for (int i = 0; i < orbs.Count; i++)
         {
             if (orbs[i].transform != null)
@@ -224,6 +229,12 @@ public class OrbFieldController : MonoBehaviour
 
     private void RespawnOrb(OrbRuntime orb, bool initialSpawn, int index)
     {
+        ResolveFollowTarget();
+        if (followTarget == null)
+        {
+            return;
+        }
+
         float zSign = Random.value > directionBias ? 1f : -1f;
         float zOffset = Random.Range(8f, forwardSpread) * zSign;
         float maxX = clampToCorridor ? Mathf.Min(spawnRadius, corridorHalfExtents.x - corridorPadding) : spawnRadius;
@@ -243,6 +254,14 @@ public class OrbFieldController : MonoBehaviour
         float upSpeed = Random.Range(-verticalDrift, verticalDrift) * 0.35f;
         Vector3 targetVelocity = new Vector3(sideSpeed, upSpeed, forwardSpeed);
         orb.velocity = initialSpawn ? targetVelocity : Vector3.Lerp(orb.velocity, targetVelocity, 1f / Mathf.Max(1f, motionSmoothing));
+    }
+
+    private void ResolveFollowTarget()
+    {
+        if (followTarget == null && Camera.main != null)
+        {
+            followTarget = Camera.main.transform;
+        }
     }
 
     private Material CreateOrbMaterial()

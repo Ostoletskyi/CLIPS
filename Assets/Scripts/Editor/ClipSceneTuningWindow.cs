@@ -23,6 +23,7 @@ public sealed class ClipSceneTuningWindow : EditorWindow
     private OrbFieldController orbField;
     private FlightSequenceController sequence;
     private ClipCinematicDirector director;
+    private ClipPostProcessController postProcess;
     private Vector2 scroll;
     private int selectedPresetIndex = 4;
 
@@ -40,25 +41,33 @@ public sealed class ClipSceneTuningWindow : EditorWindow
     private void OnGUI()
     {
         scroll = EditorGUILayout.BeginScrollView(scroll);
-        EditorGUILayout.LabelField("Scene Links", EditorStyles.boldLabel);
-        flyCamera = (CorridorFlyCamera)EditorGUILayout.ObjectField("Fly Camera", flyCamera, typeof(CorridorFlyCamera), true);
-        tunnel = (InfiniteTunnelController)EditorGUILayout.ObjectField("Tunnel", tunnel, typeof(InfiniteTunnelController), true);
-        orbField = (OrbFieldController)EditorGUILayout.ObjectField("Orb Field", orbField, typeof(OrbFieldController), true);
-        sequence = (FlightSequenceController)EditorGUILayout.ObjectField("Sequence", sequence, typeof(FlightSequenceController), true);
-        director = (ClipCinematicDirector)EditorGUILayout.ObjectField("Director", director, typeof(ClipCinematicDirector), true);
-
-        if (GUILayout.Button("Find Scene Components"))
+        try
         {
-            AutoFind();
-        }
+            EditorGUILayout.LabelField("Scene Links", EditorStyles.boldLabel);
+            flyCamera = (CorridorFlyCamera)EditorGUILayout.ObjectField("Fly Camera", flyCamera, typeof(CorridorFlyCamera), true);
+            tunnel = (InfiniteTunnelController)EditorGUILayout.ObjectField("Tunnel", tunnel, typeof(InfiniteTunnelController), true);
+            orbField = (OrbFieldController)EditorGUILayout.ObjectField("Orb Field", orbField, typeof(OrbFieldController), true);
+            sequence = (FlightSequenceController)EditorGUILayout.ObjectField("Sequence", sequence, typeof(FlightSequenceController), true);
+            director = (ClipCinematicDirector)EditorGUILayout.ObjectField("Director", director, typeof(ClipCinematicDirector), true);
+            postProcess = (ClipPostProcessController)EditorGUILayout.ObjectField("Post FX", postProcess, typeof(ClipPostProcessController), true);
 
-        DrawPresetBlock();
-        DrawCameraBlock();
-        DrawOrbBlock();
-        DrawStripBlock();
-        DrawSequenceBlock();
-        DrawDirectorBlock();
-        EditorGUILayout.EndScrollView();
+            if (GUILayout.Button("Find Scene Components"))
+            {
+                AutoFind();
+            }
+
+            DrawPresetBlock();
+            DrawCameraBlock();
+            DrawOrbBlock();
+            DrawStripBlock();
+            DrawSequenceBlock();
+            DrawDirectorBlock();
+            DrawPostProcessBlock();
+        }
+        finally
+        {
+            EditorGUILayout.EndScrollView();
+        }
     }
 
     private void DrawPresetBlock()
@@ -202,6 +211,29 @@ public sealed class ClipSceneTuningWindow : EditorWindow
         EditorUtility.SetDirty(director);
     }
 
+    private void DrawPostProcessBlock()
+    {
+        if (postProcess == null) return;
+        EditorGUILayout.Space(10f);
+        EditorGUILayout.LabelField("Post FX", EditorStyles.boldLabel);
+        Undo.RecordObject(postProcess, "Tune Clip Post FX");
+        postProcess.enableRoundedCorners = EditorGUILayout.Toggle("Rounded Corners", postProcess.enableRoundedCorners);
+        postProcess.vignetteIntensity = EditorGUILayout.Slider("Corner Intensity", postProcess.vignetteIntensity, 0f, 0.7f);
+        postProcess.vignetteSmoothness = EditorGUILayout.Slider("Corner Smoothness", postProcess.vignetteSmoothness, 0.05f, 1f);
+        postProcess.enableBloom = EditorGUILayout.Toggle("Bloom", postProcess.enableBloom);
+        postProcess.bloomIntensity = EditorGUILayout.Slider("Bloom Intensity", postProcess.bloomIntensity, 0f, 3f);
+        postProcess.bloomThreshold = EditorGUILayout.Slider("Bloom Threshold", postProcess.bloomThreshold, 0f, 3f);
+        postProcess.enableBokeh = EditorGUILayout.Toggle("Bokeh DOF", postProcess.enableBokeh);
+        postProcess.focusDistance = EditorGUILayout.Slider("Focus Distance", postProcess.focusDistance, 0.1f, 25f);
+        postProcess.aperture = EditorGUILayout.Slider("Aperture", postProcess.aperture, 1f, 32f);
+        postProcess.focalLength = EditorGUILayout.Slider("Focal Length", postProcess.focalLength, 10f, 120f);
+        if (GUILayout.Button("Apply Post FX"))
+        {
+            postProcess.Apply();
+        }
+        EditorUtility.SetDirty(postProcess);
+    }
+
     private void AutoFind()
     {
         if (flyCamera == null && Camera.main != null) flyCamera = Camera.main.GetComponent<CorridorFlyCamera>();
@@ -209,13 +241,15 @@ public sealed class ClipSceneTuningWindow : EditorWindow
         if (orbField == null) orbField = FindObjectOfType<OrbFieldController>();
         if (sequence == null) sequence = FindObjectOfType<FlightSequenceController>();
         if (director == null) director = FindObjectOfType<ClipCinematicDirector>();
+        if (postProcess == null && Camera.main != null) postProcess = Camera.main.GetComponent<ClipPostProcessController>();
+        if (orbField != null && orbField.followTarget == null && Camera.main != null) orbField.followTarget = Camera.main.transform;
         Repaint();
     }
 
     private void ApplyPreset(int presetIndex)
     {
         AutoFind();
-        if (flyCamera == null && tunnel == null && orbField == null && sequence == null && director == null)
+        if (flyCamera == null && tunnel == null && orbField == null && sequence == null && director == null && postProcess == null)
         {
             return;
         }
@@ -331,6 +365,23 @@ public sealed class ClipSceneTuningWindow : EditorWindow
             EditorUtility.SetDirty(director);
         }
 
+        if (postProcess != null)
+        {
+            Undo.RecordObject(postProcess, "Apply Clip Scene Preset");
+            postProcess.enableRoundedCorners = true;
+            postProcess.vignetteIntensity = Mathf.Lerp(0.26f, 0.4f, t);
+            postProcess.vignetteSmoothness = Mathf.Lerp(0.72f, 0.84f, t);
+            postProcess.enableBloom = true;
+            postProcess.bloomIntensity = Mathf.Lerp(0.55f, 1.15f, t);
+            postProcess.bloomThreshold = Mathf.Lerp(1.2f, 0.95f, t);
+            postProcess.enableBokeh = presetIndex >= 3;
+            postProcess.focusDistance = Mathf.Lerp(10f, 7f, t);
+            postProcess.aperture = Mathf.Lerp(14f, 22f, t);
+            postProcess.focalLength = Mathf.Lerp(50f, 72f, t);
+            postProcess.Apply();
+            EditorUtility.SetDirty(postProcess);
+        }
+
         RefreshSceneObjects();
         Repaint();
     }
@@ -363,6 +414,12 @@ public sealed class ClipSceneTuningWindow : EditorWindow
         if (director != null)
         {
             EditorUtility.SetDirty(director);
+        }
+
+        if (postProcess != null)
+        {
+            postProcess.Apply();
+            EditorUtility.SetDirty(postProcess);
         }
 
         if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().IsValid())

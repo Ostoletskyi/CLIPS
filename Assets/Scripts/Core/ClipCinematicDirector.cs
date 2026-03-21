@@ -128,36 +128,15 @@ public class ClipCinematicDirector : MonoBehaviour
     {
         float t = EaseInOut(Mathf.Clamp01(elapsed / Mathf.Max(0.01f, duration)));
         flyCamera.runtimeSpeedMultiplier = Mathf.Lerp(introSpeedMultiplier, 1f, t);
-
-        Vector3 offset = new Vector3(
-            Mathf.Lerp(0.18f, 0.06f, t),
-            Mathf.Lerp(0.06f, 0.02f, t),
-            0f);
-
-        Vector3 euler = new Vector3(
-            Mathf.Lerp(1.5f, 0.2f, t),
-            Mathf.Lerp(3.5f, 0.4f, t),
-            Mathf.Lerp(-1.4f, -0.2f, t));
-
         flyCamera.ClearCinematicWorldPose();
-        flyCamera.SetCinematicOffsetPose(offset, euler, Mathf.Lerp(cinematicBlend * 1.2f, cinematicBlend, t));
+        flyCamera.ClearCinematicOffsetPose();
     }
 
     private void UpdateMainPhase()
     {
         flyCamera.runtimeSpeedMultiplier = 1f;
         flyCamera.ClearCinematicWorldPose();
-
-        float t = Time.time;
-        float localX = Mathf.Sin(t * driftFrequency) * lateralFrameDrift + Mathf.Sin(t * accentFrequency + 1.1f) * lateralFrameDrift * 0.28f;
-        float localY = Mathf.Sin(t * (driftFrequency * 0.73f) + 0.8f) * verticalFrameDrift + Mathf.Cos(t * (accentFrequency * 0.85f) + 0.3f) * verticalFrameDrift * 0.22f;
-        float localZ = Mathf.Sin(t * (driftFrequency * 0.55f) + 0.5f) * depthFrameDrift;
-
-        float yaw = localX * yawDriftMultiplier;
-        float pitch = -localY * pitchDriftMultiplier;
-        float roll = -localX * rollDriftMultiplier;
-
-        flyCamera.SetCinematicOffsetPose(new Vector3(localX, localY, localZ), new Vector3(pitch, yaw, roll), cinematicBlend);
+        flyCamera.ClearCinematicOffsetPose();
     }
 
     private void UpdateFinalePhase(float elapsed, float duration)
@@ -165,18 +144,7 @@ public class ClipCinematicDirector : MonoBehaviour
         float t = EaseInOut(Mathf.Clamp01(elapsed / Mathf.Max(0.01f, duration)));
         flyCamera.runtimeSpeedMultiplier = Mathf.Lerp(1f, finaleSlowdown, t);
         flyCamera.ClearCinematicWorldPose();
-
-        Vector3 offset = new Vector3(
-            Mathf.Lerp(0.04f, -0.1f, t),
-            Mathf.Lerp(0.02f, 0.16f, t),
-            0f);
-
-        Vector3 euler = new Vector3(
-            Mathf.Lerp(0.2f, 1.8f, t),
-            Mathf.Lerp(0.6f, 4f, t),
-            Mathf.Lerp(-0.2f, -2.4f, t));
-
-        flyCamera.SetCinematicOffsetPose(offset, euler, Mathf.Lerp(cinematicBlend, cinematicBlend * 1.1f, t));
+        flyCamera.ClearCinematicOffsetPose();
     }
 
     private void ResolveReferences()

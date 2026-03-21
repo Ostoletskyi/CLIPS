@@ -1,141 +1,61 @@
 ﻿C:\Projects\CLIPS\ProjectOpsUtility\Afrika - Ave Matanga
-  [D] .codex-smoke
-    [D] logs
-    [D] output
-      [F] ASSISTANT_GUIDE.md
-      [F] FILEMAP.md
-      [F] PROJECT_INFO.md
-      [F] TODO_PROJECT.md
-      [F] TREE.txt
+  [D] .dotnet
+    [D] .dotnet
+      [F] .workloadAdvertisingManifestSentinel10.0.100
+      [F] 10.0.103.aspNetCertificateSentinel
+      [F] 10.0.103.dotnetFirstUseSentinel
+      [F] 10.0.103.toolpath.sentinel
+      [F] 10.0.103_IsDockerContainer.dotnetUserLevelCache
+      [F] 10.0.103_MachineId.dotnetUserLevelCache
+      [F] MachineId.v1.dotnetUserLevelCache
+      [D] TelemetryStorageService
+        [F] 20260321135117_1d3ff2e0823c405fb54f0e40197eaa7a.trn
+        [F] 20260321135117_36e918d4d1a54f508f24eee4f32efb03.trn
+        [F] 20260321135117_5eb5bb1f30784f02b8f0e528ebb86e2b.trn
+        [F] 20260321135117_c5ac6dc3f0674792b11c352d14aca560.trn
+        [F] 20260321135117_e27186961e934b60a185ed8cfb510b2d.trn
+        [F] 20260321135117_e87d05e4752849dba2a932d81cee7f02.trn
+        [F] 20260321135119_09c7a126bca74d0cbce077a4b8b6dd45.trn
+        [F] 20260321135119_44003b752464402aa24c30ebc9a0065c.trn
+        [F] 20260321135120_0341a67741fc474daf878abcbcb3f2ee.trn
+        [F] 20260321135120_bb8f109bf0064bab9edd5a65cf894911.trn
+        [F] 20260321135120_dc0590511a8e4e989a66421a0b4ec5c9.trn
+        [F] 239ec43abc27482db2a8a06ff4c14951
+        [F] 5cba39087c1643c19c99c0744be0b324
+        [F] 614aa92ce05b4b04bb93e2bcedfba174
+        [F] 6d125863d5cc41eba86045f9d6e791a9
+        [F] 811ce4e011f24df8a62c018318c9172d
+        [F] 9d9adad6443c4c70a0e296b7d933e5ab
+        [F] b169e9f2cb804d42aab49025cc40ba0c
+        [F] b767804536b942df838045a894a1cb48
+        [F] d1f632969629419299c7be4eabf07713
+        [F] ed79b3f850c5408c94fef91594d52622
+        [F] f2acfef3c0124b2a82505dede3bf66c7
+    [F] 10.0.103.aspNetCertificateSentinel
+    [F] 10.0.103.dotnetFirstUseSentinel
+    [F] 10.0.103.toolpath.sentinel
+    [F] 10.0.103_IsDockerContainer.dotnetUserLevelCache
+    [F] 10.0.103_MachineId.dotnetUserLevelCache
+    [F] MachineId.v1.dotnetUserLevelCache
+    [D] TelemetryStorageService
+      [F] 1527c3c41dc7476c82cda41a42b58bd6
+      [F] 20260321152745_0e86f2ea09664a4da58e127fd51ceabe.trn
+      [F] 20260321152745_22e459f6f87748c4b77649ada2bee40e.trn
+      [F] 20260321152745_3d3b0f8aae2c4b459fc407a5ef08baf2.trn
+      [F] 20260321152745_bb7318a966e348e4b7bfc22511e5af85.trn
+      [F] 20260321152745_d9bc1e4cc1e84712add14e701077e3da.trn
+      [F] 20260321152745_fd0ed96634bd48e89969751df4d0b09f.trn
+      [F] 20260321152747_08df32e0d6f649f98662da4bca52e6f2.trn
+      [F] 20260321152747_1ff19793f91b437aa776171019992aa5.trn
+      [F] 20260321152747_a7304709ab074e2e97ca57390fb9c606.trn
+      [F] 3efd1391cbf74b81801cfefc3bad04a6
+      [F] 499f2d03b80a4e0ab6b5bb437910325a
+      [F] 7ddc346481da42048ec7234c3794d123
+      [F] e19c071b285647e1be855a627c6f1830
+      [F] e2f8e59ab08d41be95f9525e6c17d500
+      [F] ebe649f40606474aa812e5b7a9155b2a
+      [F] f3091e9c891f4a999880442a13af290c
   [F] .gitignore
-  [D] .git-scenarios
-    [D] logs
-      [F] t1.log
-      [F] t2.log
-      [F] t3.log
-    [D] repo1
-      [D] .git
-        [F] config
-        [F] description
-        [F] FETCH_HEAD
-        [F] HEAD
-        [D] hooks
-          [F] applypatch-msg.sample
-          [F] commit-msg.sample
-          [F] fsmonitor-watchman.sample
-          [F] post-update.sample
-          [F] pre-applypatch.sample
-          [F] pre-commit.sample
-          [F] pre-merge-commit.sample
-          [F] prepare-commit-msg.sample
-          [F] pre-push.sample
-          [F] pre-rebase.sample
-          [F] pre-receive.sample
-          [F] push-to-checkout.sample
-          [F] sendemail-validate.sample
-          [F] update.sample
-        [D] info
-          [F] exclude
-        [D] objects
-          [D] info
-          [D] pack
-        [D] refs
-          [D] heads
-          [D] tags
-    [D] repo2
-      [D] .git
-        [F] COMMIT_EDITMSG
-        [F] config
-        [F] description
-        [F] FETCH_HEAD
-        [F] HEAD
-        [D] hooks
-          [F] applypatch-msg.sample
-          [F] commit-msg.sample
-          [F] fsmonitor-watchman.sample
-          [F] post-update.sample
-          [F] pre-applypatch.sample
-          [F] pre-commit.sample
-          [F] pre-merge-commit.sample
-          [F] prepare-commit-msg.sample
-          [F] pre-push.sample
-          [F] pre-rebase.sample
-          [F] pre-receive.sample
-          [F] push-to-checkout.sample
-          [F] sendemail-validate.sample
-          [F] update.sample
-        [F] index
-        [D] info
-          [F] exclude
-        [D] logs
-          [F] HEAD
-          [D] refs
-            [D] heads
-              [F] master
-        [D] objects
-          [D] 13
-            [F] 768ee95e0de11d744aea4970938dfcc82036f5
-          [D] 58
-            [F] 7be6b4c3f93f93c489c0111bba5596147a26cb
-          [D] 6c
-            [F] a2b082c4982a05d9978c0e48bfbae57de44389
-          [D] info
-          [D] pack
-        [D] refs
-          [D] heads
-            [F] master
-          [D] tags
-      [F] a.txt
-    [D] repo3
-      [D] .git
-        [F] COMMIT_EDITMSG
-        [F] config
-        [F] description
-        [F] FETCH_HEAD
-        [F] HEAD
-        [D] hooks
-          [F] applypatch-msg.sample
-          [F] commit-msg.sample
-          [F] fsmonitor-watchman.sample
-          [F] post-update.sample
-          [F] pre-applypatch.sample
-          [F] pre-commit.sample
-          [F] pre-merge-commit.sample
-          [F] prepare-commit-msg.sample
-          [F] pre-push.sample
-          [F] pre-rebase.sample
-          [F] pre-receive.sample
-          [F] push-to-checkout.sample
-          [F] sendemail-validate.sample
-          [F] update.sample
-        [F] index
-        [D] info
-          [F] exclude
-        [D] logs
-          [F] HEAD
-          [D] refs
-            [D] heads
-              [F] master
-        [D] objects
-          [D] 37
-            [F] feba4f13fa1d76dc1a4a12f9ac1496f26a54d9
-          [D] 58
-            [F] 7be6b4c3f93f93c489c0111bba5596147a26cb
-          [D] 6c
-            [F] a2b082c4982a05d9978c0e48bfbae57de44389
-          [D] info
-          [D] pack
-        [D] refs
-          [D] heads
-            [F] master
-          [D] tags
-      [F] a.txt
-  [F] .menu-input.txt
-  [F] .menu-input-git1.txt
-  [F] .menu-input-git1-nonrepo.txt
-  [F] .menu-input-map-backup.txt
-  [F] .menu-input-safe-git.txt
-  [D] .tmp-nonrepo
   [F] .vsconfig
   [F] Afrika - Ave Matanga.sln
   [F] Assembly-CSharp.csproj
@@ -171,10 +91,16 @@
         [F] BeatManager.cs.meta
         [F] BeatPulse.cs
         [F] BeatPulse.cs.meta
+        [F] ClipCinematicDirector.cs
+        [F] ClipCinematicDirector.cs.meta
+        [F] ClipPostProcessController.cs
+        [F] ClipPostProcessController.cs.meta
         [F] CorridorFlyCamera.cs
         [F] CorridorFlyCamera.cs.meta
         [F] EmissionReactive.cs
         [F] EmissionReactive.cs.meta
+        [F] FlightSequenceController.cs
+        [F] FlightSequenceController.cs.meta
         [F] FlightSpeedRuntimeUI.cs
         [F] FlightSpeedRuntimeUI.cs.meta
         [F] InfiniteTunnelController.cs
@@ -185,8 +111,12 @@
         [F] LightReactive.cs.meta
         [F] MusicPlayerController.cs
         [F] MusicPlayerController.cs.meta
+        [F] OrbFieldController.cs
+        [F] OrbFieldController.cs.meta
         [F] SceneBootstrap.cs
         [F] SceneBootstrap.cs.meta
+        [F] SlidingDoorController.cs
+        [F] SlidingDoorController.cs.meta
         [F] SpeakerMembraneReactive.cs
         [F] SpeakerMembraneReactive.cs.meta
         [F] SpeakerVisualBuilder.cs
@@ -197,6 +127,8 @@
         [F] AudioPreviewUtility.cs.meta
         [F] ClipSceneAutoSetup.cs
         [F] ClipSceneAutoSetup.cs.meta
+        [F] ClipSceneTuningWindow.cs
+        [F] ClipSceneTuningWindow.cs.meta
         [F] ClipSceneTunnelBuilder.cs
         [F] ClipSceneTunnelBuilder.cs.meta
         [F] CorridorFlyCameraEditor.cs
@@ -227,6 +159,7 @@
   [D] config
     [F] config.json
   [D] docs
+    [F] CLIP_UPGRADE_LOG.md
     [F] PROJECT_BOOTSTRAP.md
     [F] sample-config.json
     [F] TRACK_ANALYSIS_TOOL.md
@@ -265,6 +198,7 @@
         [F] 012e1681df11236a164d13354d966d1c
         [F] 0139bbc89b66a9d8d7ce3f0f2669355a
         [F] 01450cdd3ab10111ccf18c42e93353d4
+        [F] 014adc0198fa47154a018e0afe817a8e
         [F] 0173e0e05ea0dca3c556d52b639ceaf4
         [F] 017beb63766ff8f57a0cca8ac49e829f
         [F] 017f5a64719d037bd888bd5953e1af2f
@@ -464,7 +398,6 @@
         [F] 0c2fca04347f3a86f42c1f345038db7c
         [F] 0c31961dc1cde27dde29116a12cb7466
         [F] 0c341811cab7b9f51560b6ed6b9f6891
-        [F] 0c3c0130cecbde6ffbd58a1bed4a6835
         [F] 0c4655f439f7336e965d110e626cc9a1
         [F] 0c749aee3efd939fa206ac8eed4f07f5
         [F] 0c816db765704e421719ccdb4d99fe62
@@ -703,6 +636,7 @@
         [F] 188471c7773bfd88e4944ef781adc9b9
         [F] 18859c959760f7ec3d20bb9795ba27c3
         [F] 189014d3906216819309d25cf0c35dbc
+        [F] 189c46a7bd1dce6cddd9f35f610a694e
         [F] 18b63108462b537e462f1a9a37cf862e
         [F] 18c294ad953268dfdc1df08b2fc2d824
         [F] 18c3a9ea98d545ee29b0d75330f02528
@@ -1217,7 +1151,6 @@
         [F] 352144688359d8fcbebc371ee532dd53
         [F] 352932f974bf8fdf808e5369d71b2dfa
         [F] 35397695b42c761f03fd085edbf11556
-        [F] 3573fb077a91fbbe4fbbe0823ba743da
         [F] 357cd9f9815690c9c8f8c92221a75de7
         [F] 3588e55afe94321f9d8d589f2663cd9c
         [F] 359260e60c5347f2a88fb292077e3e12
@@ -1410,6 +1343,7 @@
         [F] 407846509b060e97f817d825c710f916
         [F] 407c01617425ef1f2aa5951f8904ca53
         [F] 407c2e6459d4ff6d6cfa16e1596ef744
+        [F] 40a644f3782da2a4dbb944adb250fed5
         [F] 40a6d2c55792b2735439475fea2da4dc
         [F] 40b389b86a967a993baa06154ddbce76
         [F] 40d2595e5e7cda61d531f45cf646c839
@@ -2025,7 +1959,6 @@
         [F] 630eeb20b7c60716dc2b5012f54e8159
         [F] 6349e4dfbca5fce6678999acba9be326
         [F] 6351e01b0d4d72efb2dd0dce9b68f787
-        [F] 6373bbb33b41febc1d99e96d0ebb9b8c
         [F] 63785ce76bdc28d79994275eee8526a1
         [F] 637bfbb7a62b638b6f453770e3586577
         [F] 638c4d9f3aabd37d18e807b4139047cc
@@ -2328,6 +2261,7 @@
         [F] 7527e330d366c8c79d6e2d537ce3044c
         [F] 752a83a16d27abca840a36282a37247e
         [F] 753ba2027901d02a06614b62e1af569d
+        [F] 753e5cf5c836c8a1b90b8b44986d11d3
         [F] 7543e55939210c78e004d4c5af44afa3
         [F] 7549e0b04bdc49a3460bb36b4ea6b247
         [F] 754b710894e4fe9c3afed9ec7b2bc5a5
@@ -2612,7 +2546,6 @@
         [F] 853c6b2ffb2baec5f8e15963a9e35a9e
         [F] 855ab604ce1cdf66fa9084afadcf4c94
         [F] 85721409dbca0a6d21e95fcab3468ed4
-        [F] 8595e0efd422b27e57502d60d1cca27d
         [F] 859a1da9cc1464f1a2fd383e36cd2c82
         [F] 85a72dfa4a3242c28e00237ee802a95a
         [F] 85aef597e6b2d6f675eb5d25d5a6f53a
@@ -3059,7 +2992,6 @@
         [F] 9db5e9d275515c8525149d9d55de33a6
         [F] 9dbb4454c6dd967b0fdcf2f452f15660
         [F] 9dc19cd2761de427a42b872f568f8ec9
-        [F] 9dc5af2742a78a7434a5ed0a558badac
         [F] 9dcbf23be7390543f0e59d892881cbb7
         [F] 9dccc22a2aa25f3fd67b53a78961108b
         [F] 9dd00f9c1018445c9f29f91188ec5705
@@ -3491,6 +3423,7 @@
         [F] b7685301e9956f0f14fb43d127ef5138
         [F] b76b2cc5c181842d671d7047656a0bf3
         [F] b76b573072b0a4227ba76b529190ba37
+        [F] b7848ba2ba93ada04fac81f598114fe9
         [F] b78e49fa95bf9e4ee6a0dc5085167f7e
         [F] b79d13e6453fbe541c5ada9c29a2ff21
         [F] b79d9bba3ce3da86f2d26435d0af0f3b
@@ -3576,7 +3509,6 @@
         [F] bcde75c3a95991fd02e4c7367c8615c8
         [F] bce7b975512405a83999bede4c8483a4
         [F] bcee34d7dbe2c9bcb4447b5905ada410
-        [F] bcf4e7e37a7d2ffacae1c89dec196c3b
       [D] bd
         [F] bd0506a633296339d3a688cb60cdc747
         [F] bd05ce81ef7a48caba5435f7ee72baca
@@ -3934,7 +3866,6 @@
         [F] d0f5caad8f0720974496316c6b66bc18
       [D] d1
         [F] d12bddc61d86d25c133ed317ffd8a703
-        [F] d133790bd0b5377258ff572fd68677fd
         [F] d14bf586ddf28d7cd0b3f029716dfe43
         [F] d169e322ee9d82517fe0e19d95e17c29
         [F] d175ece3eb9967e08ec0cfdf2c7547f5
@@ -4259,7 +4190,7 @@
         [F] e40f7a1a40f1f3311cfef942c190ec27
         [F] e41bd6db7e19e03833e5c87136de030e
         [F] e423d078f31f88aadc1e42b57b7f96db
-        [F] e4269bfac040f37f90edb7233274acbb
+        [F] e42ad9beb23d80ef3d56cd22b3e6c0f2
         [F] e432743a3f1501628e8175e8bee1adec
         [F] e43bbcf716b0e2cfe2e186bbc82d095f
         [F] e445c6627048719211727af302bbeff7
@@ -4272,6 +4203,7 @@
         [F] e481a0db30b6c180d76d00ce2e14f3eb
         [F] e485069caac2cc486e0f1cc159d45d6a
         [F] e4952c94886a553bc140792c001160bd
+        [F] e4ab6dd011ee14c66139882a8cc8349c
         [F] e4c1f2a5c7d36c07285d4fc2e17e716f
         [F] e4c6474a4155e53da87faec522b6e564
         [F] e4ccef3ffe4efa4bbebe2a72c1db0996
@@ -4352,7 +4284,6 @@
         [F] e884fdeacf1a9e0e8a6c5770ee1baa76
         [F] e892b79ae151899f69813899bf35f506
         [F] e895324518788c5036dde3efff212607
-        [F] e8a04ff2f5baa6e26bcaf6935c3b4180
         [F] e8a4432780e6559a33588725c4cc21f3
         [F] e8b63521ec0e6442e8d0946f2397b887
         [F] e8b93c5c205a263ed0774cd31b5057db
@@ -4708,6 +4639,7 @@
       [D] fd
         [F] fd0ac06033e7973e1201cc0bd0a68c42
         [F] fd11527123421e17e03d3a422b7a4d7c
+        [F] fd16aaee55171299e6eaf5bbaaebb329
         [F] fd1a061d8d1a0da8454962250e5facf4
         [F] fd21b4191a27a625201cdd92d299eeba
         [F] fd29934b2f56762f57617161164b9fa7
@@ -17002,6 +16934,8 @@
             [F] 18418a0b186537603a3b077f748a4dd7.bin
             [F] 1c5293f406a037d644c1f01bacb29bf7.bin
             [F] 1e2ccde55759c00d6449f0784abfa14a.bin
+            [F] 1e7d8de50c7c87688209b577c4192f28.bin
+            [F] 23ad14ec184983a54d101f52366cec0e.bin
             [F] 2c3c6ac08bcdcfc8946e7351b6c50a7a.bin
             [F] 32a55a7a96623d745523d4777ecaa321.bin
             [F] 3b838aea56b0241b7af7a482085adb2b.bin
@@ -17009,14 +16943,18 @@
             [F] 462047f61f2f9ea47b3acb3e22d19408.bin
             [F] 47b77cf668ec710fd35eab2234fc6e92.bin
             [F] 495ae53b853bf62287f0ac2e524c5edb.bin
+            [F] 4aac671c6a8d007f3b8d6c77e4e54229.bin
             [F] 4fa75f07e6a8127e30055dd8a2b563ca.bin
+            [F] 50d2a14d998a303d65335c7757b8e314.bin
             [F] 515138bb6edea74fd2c343fb70546010.bin
             [F] 51ecda1dc893593a30ac1c73251abdf1.bin
             [F] 53d08d6ce3147cb65e77b27b64991493.bin
             [F] 53f00580018718e3568874884282def6.bin
             [F] 55e03cc4a16acca1e7560bfb709d635a.bin
             [F] 592eba3064f889cb634af62ede9cebc1.bin
+            [F] 59963cfed1450817e392b644b8d6e6bb.bin
             [F] 5bc030179653497128ba31377836409c.bin
+            [F] 5d5e08774774fb91caacb1bd0d776925.bin
             [F] 607f3b2eaf75b1fd4d729b3b4b0a1086.bin
             [F] 61770b88285d5e13ad93724a9120e63c.bin
             [F] 638b3c1b30af1c3051c85b45b306e4c4.bin
@@ -17025,11 +16963,14 @@
             [F] 6eb5ed01007f322426edbccf6e80d69b.bin
             [F] 8117e64dcfbcaa8d7fdf2c1363eee763.bin
             [F] 8315ed4cb8b9a9c33af8b61955413cfb.bin
+            [F] 8580b605a9d3fb19c0e247daf72c7aeb.bin
             [F] 85aa7757f6f2fa531ae3b494826b0e19.bin
             [F] 87f7e9c1c7bea81cb34bb529139e9a8e.bin
+            [F] 8e2fc1957559ebac1b69bd3bdc9cd172.bin
             [F] 9082ffc71418eb14bded3cdb0965bdfd.bin
             [F] 91aeec9265d463fac5da63e285e27084.bin
             [F] 972c88a09187a388a70318d8c5ddff3d.bin
+            [F] 989b7b841ea626b62e6ba28d81bb4a14.bin
             [F] 9c51eb4ec77f1206949be2997d1524a6.bin
             [F] 9eb3a0cfc92d2bdb4d5331ad6d25a039.bin
             [F] a006ee7382483017470d7ea588885574.bin
@@ -17038,9 +16979,12 @@
             [F] aef6236f821ccfecf59f9c4d1552548f.bin
             [F] be47a0d1751787356ca7a09b0b1802cd.bin
             [F] c8b9d0a43b572bfa897ee0d3d89b47ba.bin
+            [F] cb4ad7cc4f16b410bcd34faba5bb8897.bin
             [F] cc730513c49ab357ec55fb65a54e1518.bin
             [F] ce7fb826f83e44fda142bf022d37290d.bin
+            [F] cf096b7662f2c491b17e54a6bad8a5d2.bin
             [F] d9b83e83ef75ad9a4b882cba2de6c949.bin
+            [F] e434e60a54261a436c14822a8c14b376.bin
             [F] e52aae31f4d5e6ef32ae101692e76acf.bin
             [F] e68c4a3918819e1afa753a83fb43b175.bin
             [F] ea3217ed4f2f25c842adadbce08f90ab.bin
@@ -17075,9 +17019,13 @@
     [D] TempArtifacts
       [D] Extra
       [D] Primary
+    [D] UIElements
+      [D] EditorWindows
+        [F] UnityEditor.InspectorWindow.pref
   [D] Logs
-    [F] AssetImportWorker0-prev.log
-    [F] AssetImportWorker1-prev.log
+    [D] backup-fallback
+      [F] projectopsutility-backup-20260321-120643.zip
+      [F] projectopsutility-backup-20260321-120644.zip
     [F] Packages-Update.log
     [F] shadercompiler-UnityShaderCompiler.exe0.log
     [F] utility_20260318.log
@@ -17096,8 +17044,10 @@
     [F] OperationPreview.psm1
   [D] output
     [F] ASSISTANT_GUIDE.md
+    [D] backup-fallback
     [F] FILEMAP.md
     [F] PROJECT_INFO.md
+    [F] test-archive.zip
     [F] TODO_PROJECT.md
     [F] TREE.txt
   [D] Packages
@@ -17132,11 +17082,15 @@
   [F] README.md
   [F] run.bat
   [D] Temp
+    [D] __Backupscenes
+      [F] 0.backup
     [D] bin
       [D] Debug
         [F] Assembly-CSharp.dll
         [F] Assembly-CSharp.pdb
-    [F] FSTimeGet-bd11b16c7e875a242a48d6f33a74ff90
+        [F] Assembly-CSharp-Editor.dll
+        [F] Assembly-CSharp-Editor.pdb
+    [F] FSTimeGet-1cb261d62437ade4cba95fbdd97adf11
     [D] ProcessJobs
     [F] UnityLockfile
     [F] workerlic

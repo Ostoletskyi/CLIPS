@@ -1,193 +1,69 @@
 ﻿# FILEMAP
 
 Project root: `C:\Projects\CLIPS\ProjectOpsUtility\Afrika - Ave Matanga`
-Generated: 2026-03-21 11:45:47
+Generated: 2026-03-21 16:30:32
 
-## .codex-smoke
+## .dotnet
 - Папка проекта или служебная директория.
-## .codex-smoke\logs
+## .dotnet\.dotnet
 - Папка проекта или служебная директория.
-## .codex-smoke\output
+- `.dotnet\.dotnet\.workloadAdvertisingManifestSentinel10.0.100` — Назначение требует уточнения.
+- `.dotnet\.dotnet\10.0.103.aspNetCertificateSentinel` — Назначение требует уточнения.
+- `.dotnet\.dotnet\10.0.103.dotnetFirstUseSentinel` — Назначение требует уточнения.
+- `.dotnet\.dotnet\10.0.103.toolpath.sentinel` — Назначение требует уточнения.
+- `.dotnet\.dotnet\10.0.103_IsDockerContainer.dotnetUserLevelCache` — Назначение требует уточнения.
+- `.dotnet\.dotnet\10.0.103_MachineId.dotnetUserLevelCache` — Назначение требует уточнения.
+- `.dotnet\.dotnet\MachineId.v1.dotnetUserLevelCache` — Назначение требует уточнения.
+## .dotnet\.dotnet\TelemetryStorageService
 - Папка проекта или служебная директория.
-- `.codex-smoke\output\ASSISTANT_GUIDE.md` — Документация или служебный текст.
-- `.codex-smoke\output\FILEMAP.md` — Документация или служебный текст.
-- `.codex-smoke\output\PROJECT_INFO.md` — Документация или служебный текст.
-- `.codex-smoke\output\TODO_PROJECT.md` — Документация или служебный текст.
-- `.codex-smoke\output\TREE.txt` — Документация или служебный текст.
+- `.dotnet\.dotnet\TelemetryStorageService\20260321135117_1d3ff2e0823c405fb54f0e40197eaa7a.trn` — Назначение требует уточнения.
+- `.dotnet\.dotnet\TelemetryStorageService\20260321135117_36e918d4d1a54f508f24eee4f32efb03.trn` — Назначение требует уточнения.
+- `.dotnet\.dotnet\TelemetryStorageService\20260321135117_5eb5bb1f30784f02b8f0e528ebb86e2b.trn` — Назначение требует уточнения.
+- `.dotnet\.dotnet\TelemetryStorageService\20260321135117_c5ac6dc3f0674792b11c352d14aca560.trn` — Назначение требует уточнения.
+- `.dotnet\.dotnet\TelemetryStorageService\20260321135117_e27186961e934b60a185ed8cfb510b2d.trn` — Назначение требует уточнения.
+- `.dotnet\.dotnet\TelemetryStorageService\20260321135117_e87d05e4752849dba2a932d81cee7f02.trn` — Назначение требует уточнения.
+- `.dotnet\.dotnet\TelemetryStorageService\20260321135119_09c7a126bca74d0cbce077a4b8b6dd45.trn` — Назначение требует уточнения.
+- `.dotnet\.dotnet\TelemetryStorageService\20260321135119_44003b752464402aa24c30ebc9a0065c.trn` — Назначение требует уточнения.
+- `.dotnet\.dotnet\TelemetryStorageService\20260321135120_0341a67741fc474daf878abcbcb3f2ee.trn` — Назначение требует уточнения.
+- `.dotnet\.dotnet\TelemetryStorageService\20260321135120_bb8f109bf0064bab9edd5a65cf894911.trn` — Назначение требует уточнения.
+- `.dotnet\.dotnet\TelemetryStorageService\20260321135120_dc0590511a8e4e989a66421a0b4ec5c9.trn` — Назначение требует уточнения.
+- `.dotnet\.dotnet\TelemetryStorageService\239ec43abc27482db2a8a06ff4c14951` — Назначение требует уточнения.
+- `.dotnet\.dotnet\TelemetryStorageService\5cba39087c1643c19c99c0744be0b324` — Назначение требует уточнения.
+- `.dotnet\.dotnet\TelemetryStorageService\614aa92ce05b4b04bb93e2bcedfba174` — Назначение требует уточнения.
+- `.dotnet\.dotnet\TelemetryStorageService\6d125863d5cc41eba86045f9d6e791a9` — Назначение требует уточнения.
+- `.dotnet\.dotnet\TelemetryStorageService\811ce4e011f24df8a62c018318c9172d` — Назначение требует уточнения.
+- `.dotnet\.dotnet\TelemetryStorageService\9d9adad6443c4c70a0e296b7d933e5ab` — Назначение требует уточнения.
+- `.dotnet\.dotnet\TelemetryStorageService\b169e9f2cb804d42aab49025cc40ba0c` — Назначение требует уточнения.
+- `.dotnet\.dotnet\TelemetryStorageService\b767804536b942df838045a894a1cb48` — Назначение требует уточнения.
+- `.dotnet\.dotnet\TelemetryStorageService\d1f632969629419299c7be4eabf07713` — Назначение требует уточнения.
+- `.dotnet\.dotnet\TelemetryStorageService\ed79b3f850c5408c94fef91594d52622` — Назначение требует уточнения.
+- `.dotnet\.dotnet\TelemetryStorageService\f2acfef3c0124b2a82505dede3bf66c7` — Назначение требует уточнения.
+- `.dotnet\10.0.103.aspNetCertificateSentinel` — Назначение требует уточнения.
+- `.dotnet\10.0.103.dotnetFirstUseSentinel` — Назначение требует уточнения.
+- `.dotnet\10.0.103.toolpath.sentinel` — Назначение требует уточнения.
+- `.dotnet\10.0.103_IsDockerContainer.dotnetUserLevelCache` — Назначение требует уточнения.
+- `.dotnet\10.0.103_MachineId.dotnetUserLevelCache` — Назначение требует уточнения.
+- `.dotnet\MachineId.v1.dotnetUserLevelCache` — Назначение требует уточнения.
+## .dotnet\TelemetryStorageService
+- Папка проекта или служебная директория.
+- `.dotnet\TelemetryStorageService\1527c3c41dc7476c82cda41a42b58bd6` — Назначение требует уточнения.
+- `.dotnet\TelemetryStorageService\20260321152745_0e86f2ea09664a4da58e127fd51ceabe.trn` — Назначение требует уточнения.
+- `.dotnet\TelemetryStorageService\20260321152745_22e459f6f87748c4b77649ada2bee40e.trn` — Назначение требует уточнения.
+- `.dotnet\TelemetryStorageService\20260321152745_3d3b0f8aae2c4b459fc407a5ef08baf2.trn` — Назначение требует уточнения.
+- `.dotnet\TelemetryStorageService\20260321152745_bb7318a966e348e4b7bfc22511e5af85.trn` — Назначение требует уточнения.
+- `.dotnet\TelemetryStorageService\20260321152745_d9bc1e4cc1e84712add14e701077e3da.trn` — Назначение требует уточнения.
+- `.dotnet\TelemetryStorageService\20260321152745_fd0ed96634bd48e89969751df4d0b09f.trn` — Назначение требует уточнения.
+- `.dotnet\TelemetryStorageService\20260321152747_08df32e0d6f649f98662da4bca52e6f2.trn` — Назначение требует уточнения.
+- `.dotnet\TelemetryStorageService\20260321152747_1ff19793f91b437aa776171019992aa5.trn` — Назначение требует уточнения.
+- `.dotnet\TelemetryStorageService\20260321152747_a7304709ab074e2e97ca57390fb9c606.trn` — Назначение требует уточнения.
+- `.dotnet\TelemetryStorageService\3efd1391cbf74b81801cfefc3bad04a6` — Назначение требует уточнения.
+- `.dotnet\TelemetryStorageService\499f2d03b80a4e0ab6b5bb437910325a` — Назначение требует уточнения.
+- `.dotnet\TelemetryStorageService\7ddc346481da42048ec7234c3794d123` — Назначение требует уточнения.
+- `.dotnet\TelemetryStorageService\e19c071b285647e1be855a627c6f1830` — Назначение требует уточнения.
+- `.dotnet\TelemetryStorageService\e2f8e59ab08d41be95f9525e6c17d500` — Назначение требует уточнения.
+- `.dotnet\TelemetryStorageService\ebe649f40606474aa812e5b7a9155b2a` — Назначение требует уточнения.
+- `.dotnet\TelemetryStorageService\f3091e9c891f4a999880442a13af290c` — Назначение требует уточнения.
 - `.gitignore` — Назначение требует уточнения.
-## .git-scenarios
-- Папка проекта или служебная директория.
-## .git-scenarios\logs
-- Папка проекта или служебная директория.
-- `.git-scenarios\logs\t1.log` — Назначение требует уточнения.
-- `.git-scenarios\logs\t2.log` — Назначение требует уточнения.
-- `.git-scenarios\logs\t3.log` — Назначение требует уточнения.
-## .git-scenarios\repo1
-- Папка проекта или служебная директория.
-## .git-scenarios\repo1\.git
-- Папка проекта или служебная директория.
-- `.git-scenarios\repo1\.git\config` — Назначение требует уточнения.
-- `.git-scenarios\repo1\.git\description` — Назначение требует уточнения.
-- `.git-scenarios\repo1\.git\FETCH_HEAD` — Назначение требует уточнения.
-- `.git-scenarios\repo1\.git\HEAD` — Назначение требует уточнения.
-## .git-scenarios\repo1\.git\hooks
-- Папка проекта или служебная директория.
-- `.git-scenarios\repo1\.git\hooks\applypatch-msg.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo1\.git\hooks\commit-msg.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo1\.git\hooks\fsmonitor-watchman.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo1\.git\hooks\post-update.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo1\.git\hooks\pre-applypatch.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo1\.git\hooks\pre-commit.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo1\.git\hooks\pre-merge-commit.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo1\.git\hooks\prepare-commit-msg.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo1\.git\hooks\pre-push.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo1\.git\hooks\pre-rebase.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo1\.git\hooks\pre-receive.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo1\.git\hooks\push-to-checkout.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo1\.git\hooks\sendemail-validate.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo1\.git\hooks\update.sample` — Назначение требует уточнения.
-## .git-scenarios\repo1\.git\info
-- Папка проекта или служебная директория.
-- `.git-scenarios\repo1\.git\info\exclude` — Назначение требует уточнения.
-## .git-scenarios\repo1\.git\objects
-- Папка проекта или служебная директория.
-## .git-scenarios\repo1\.git\objects\info
-- Папка проекта или служебная директория.
-## .git-scenarios\repo1\.git\objects\pack
-- Папка проекта или служебная директория.
-## .git-scenarios\repo1\.git\refs
-- Папка проекта или служебная директория.
-## .git-scenarios\repo1\.git\refs\heads
-- Папка проекта или служебная директория.
-## .git-scenarios\repo1\.git\refs\tags
-- Папка проекта или служебная директория.
-## .git-scenarios\repo2
-- Папка проекта или служебная директория.
-## .git-scenarios\repo2\.git
-- Папка проекта или служебная директория.
-- `.git-scenarios\repo2\.git\COMMIT_EDITMSG` — Назначение требует уточнения.
-- `.git-scenarios\repo2\.git\config` — Назначение требует уточнения.
-- `.git-scenarios\repo2\.git\description` — Назначение требует уточнения.
-- `.git-scenarios\repo2\.git\FETCH_HEAD` — Назначение требует уточнения.
-- `.git-scenarios\repo2\.git\HEAD` — Назначение требует уточнения.
-## .git-scenarios\repo2\.git\hooks
-- Папка проекта или служебная директория.
-- `.git-scenarios\repo2\.git\hooks\applypatch-msg.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo2\.git\hooks\commit-msg.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo2\.git\hooks\fsmonitor-watchman.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo2\.git\hooks\post-update.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo2\.git\hooks\pre-applypatch.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo2\.git\hooks\pre-commit.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo2\.git\hooks\pre-merge-commit.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo2\.git\hooks\prepare-commit-msg.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo2\.git\hooks\pre-push.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo2\.git\hooks\pre-rebase.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo2\.git\hooks\pre-receive.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo2\.git\hooks\push-to-checkout.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo2\.git\hooks\sendemail-validate.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo2\.git\hooks\update.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo2\.git\index` — Назначение требует уточнения.
-## .git-scenarios\repo2\.git\info
-- Папка проекта или служебная директория.
-- `.git-scenarios\repo2\.git\info\exclude` — Назначение требует уточнения.
-## .git-scenarios\repo2\.git\logs
-- Папка проекта или служебная директория.
-- `.git-scenarios\repo2\.git\logs\HEAD` — Назначение требует уточнения.
-## .git-scenarios\repo2\.git\logs\refs
-- Папка проекта или служебная директория.
-## .git-scenarios\repo2\.git\logs\refs\heads
-- Папка проекта или служебная директория.
-- `.git-scenarios\repo2\.git\logs\refs\heads\master` — Назначение требует уточнения.
-## .git-scenarios\repo2\.git\objects
-- Папка проекта или служебная директория.
-## .git-scenarios\repo2\.git\objects\13
-- Папка проекта или служебная директория.
-- `.git-scenarios\repo2\.git\objects\13\768ee95e0de11d744aea4970938dfcc82036f5` — Назначение требует уточнения.
-## .git-scenarios\repo2\.git\objects\58
-- Папка проекта или служебная директория.
-- `.git-scenarios\repo2\.git\objects\58\7be6b4c3f93f93c489c0111bba5596147a26cb` — Назначение требует уточнения.
-## .git-scenarios\repo2\.git\objects\6c
-- Папка проекта или служебная директория.
-- `.git-scenarios\repo2\.git\objects\6c\a2b082c4982a05d9978c0e48bfbae57de44389` — Назначение требует уточнения.
-## .git-scenarios\repo2\.git\objects\info
-- Папка проекта или служебная директория.
-## .git-scenarios\repo2\.git\objects\pack
-- Папка проекта или служебная директория.
-## .git-scenarios\repo2\.git\refs
-- Папка проекта или служебная директория.
-## .git-scenarios\repo2\.git\refs\heads
-- Папка проекта или служебная директория.
-- `.git-scenarios\repo2\.git\refs\heads\master` — Назначение требует уточнения.
-## .git-scenarios\repo2\.git\refs\tags
-- Папка проекта или служебная директория.
-- `.git-scenarios\repo2\a.txt` — Документация или служебный текст.
-## .git-scenarios\repo3
-- Папка проекта или служебная директория.
-## .git-scenarios\repo3\.git
-- Папка проекта или служебная директория.
-- `.git-scenarios\repo3\.git\COMMIT_EDITMSG` — Назначение требует уточнения.
-- `.git-scenarios\repo3\.git\config` — Назначение требует уточнения.
-- `.git-scenarios\repo3\.git\description` — Назначение требует уточнения.
-- `.git-scenarios\repo3\.git\FETCH_HEAD` — Назначение требует уточнения.
-- `.git-scenarios\repo3\.git\HEAD` — Назначение требует уточнения.
-## .git-scenarios\repo3\.git\hooks
-- Папка проекта или служебная директория.
-- `.git-scenarios\repo3\.git\hooks\applypatch-msg.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo3\.git\hooks\commit-msg.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo3\.git\hooks\fsmonitor-watchman.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo3\.git\hooks\post-update.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo3\.git\hooks\pre-applypatch.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo3\.git\hooks\pre-commit.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo3\.git\hooks\pre-merge-commit.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo3\.git\hooks\prepare-commit-msg.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo3\.git\hooks\pre-push.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo3\.git\hooks\pre-rebase.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo3\.git\hooks\pre-receive.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo3\.git\hooks\push-to-checkout.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo3\.git\hooks\sendemail-validate.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo3\.git\hooks\update.sample` — Назначение требует уточнения.
-- `.git-scenarios\repo3\.git\index` — Назначение требует уточнения.
-## .git-scenarios\repo3\.git\info
-- Папка проекта или служебная директория.
-- `.git-scenarios\repo3\.git\info\exclude` — Назначение требует уточнения.
-## .git-scenarios\repo3\.git\logs
-- Папка проекта или служебная директория.
-- `.git-scenarios\repo3\.git\logs\HEAD` — Назначение требует уточнения.
-## .git-scenarios\repo3\.git\logs\refs
-- Папка проекта или служебная директория.
-## .git-scenarios\repo3\.git\logs\refs\heads
-- Папка проекта или служебная директория.
-- `.git-scenarios\repo3\.git\logs\refs\heads\master` — Назначение требует уточнения.
-## .git-scenarios\repo3\.git\objects
-- Папка проекта или служебная директория.
-## .git-scenarios\repo3\.git\objects\37
-- Папка проекта или служебная директория.
-- `.git-scenarios\repo3\.git\objects\37\feba4f13fa1d76dc1a4a12f9ac1496f26a54d9` — Назначение требует уточнения.
-## .git-scenarios\repo3\.git\objects\58
-- Папка проекта или служебная директория.
-- `.git-scenarios\repo3\.git\objects\58\7be6b4c3f93f93c489c0111bba5596147a26cb` — Назначение требует уточнения.
-## .git-scenarios\repo3\.git\objects\6c
-- Папка проекта или служебная директория.
-- `.git-scenarios\repo3\.git\objects\6c\a2b082c4982a05d9978c0e48bfbae57de44389` — Назначение требует уточнения.
-## .git-scenarios\repo3\.git\objects\info
-- Папка проекта или служебная директория.
-## .git-scenarios\repo3\.git\objects\pack
-- Папка проекта или служебная директория.
-## .git-scenarios\repo3\.git\refs
-- Папка проекта или служебная директория.
-## .git-scenarios\repo3\.git\refs\heads
-- Папка проекта или служебная директория.
-- `.git-scenarios\repo3\.git\refs\heads\master` — Назначение требует уточнения.
-## .git-scenarios\repo3\.git\refs\tags
-- Папка проекта или служебная директория.
-- `.git-scenarios\repo3\a.txt` — Документация или служебный текст.
-- `.menu-input.txt` — Документация или служебный текст.
-- `.menu-input-git1.txt` — Документация или служебный текст.
-- `.menu-input-git1-nonrepo.txt` — Документация или служебный текст.
-- `.menu-input-map-backup.txt` — Документация или служебный текст.
-- `.menu-input-safe-git.txt` — Документация или служебный текст.
-## .tmp-nonrepo
-- Папка проекта или служебная директория.
 - `.vsconfig` — Назначение требует уточнения.
 - `Afrika - Ave Matanga.sln` — Проектный или сборочный файл.
 - `Assembly-CSharp.csproj` — Исходный код или модуль приложения.
@@ -232,10 +108,16 @@ Generated: 2026-03-21 11:45:47
 - `Assets\Scripts\Core\BeatManager.cs.meta` — Назначение требует уточнения.
 - `Assets\Scripts\Core\BeatPulse.cs` — Исходный код или модуль приложения.
 - `Assets\Scripts\Core\BeatPulse.cs.meta` — Назначение требует уточнения.
+- `Assets\Scripts\Core\ClipCinematicDirector.cs` — Исходный код или модуль приложения.
+- `Assets\Scripts\Core\ClipCinematicDirector.cs.meta` — Назначение требует уточнения.
+- `Assets\Scripts\Core\ClipPostProcessController.cs` — Исходный код или модуль приложения.
+- `Assets\Scripts\Core\ClipPostProcessController.cs.meta` — Назначение требует уточнения.
 - `Assets\Scripts\Core\CorridorFlyCamera.cs` — Исходный код или модуль приложения.
 - `Assets\Scripts\Core\CorridorFlyCamera.cs.meta` — Назначение требует уточнения.
 - `Assets\Scripts\Core\EmissionReactive.cs` — Исходный код или модуль приложения.
 - `Assets\Scripts\Core\EmissionReactive.cs.meta` — Назначение требует уточнения.
+- `Assets\Scripts\Core\FlightSequenceController.cs` — Исходный код или модуль приложения.
+- `Assets\Scripts\Core\FlightSequenceController.cs.meta` — Назначение требует уточнения.
 - `Assets\Scripts\Core\FlightSpeedRuntimeUI.cs` — Исходный код или модуль приложения.
 - `Assets\Scripts\Core\FlightSpeedRuntimeUI.cs.meta` — Назначение требует уточнения.
 - `Assets\Scripts\Core\InfiniteTunnelController.cs` — Исходный код или модуль приложения.
@@ -246,8 +128,12 @@ Generated: 2026-03-21 11:45:47
 - `Assets\Scripts\Core\LightReactive.cs.meta` — Назначение требует уточнения.
 - `Assets\Scripts\Core\MusicPlayerController.cs` — Исходный код или модуль приложения.
 - `Assets\Scripts\Core\MusicPlayerController.cs.meta` — Назначение требует уточнения.
+- `Assets\Scripts\Core\OrbFieldController.cs` — Исходный код или модуль приложения.
+- `Assets\Scripts\Core\OrbFieldController.cs.meta` — Назначение требует уточнения.
 - `Assets\Scripts\Core\SceneBootstrap.cs` — Исходный код или модуль приложения.
 - `Assets\Scripts\Core\SceneBootstrap.cs.meta` — Назначение требует уточнения.
+- `Assets\Scripts\Core\SlidingDoorController.cs` — Исходный код или модуль приложения.
+- `Assets\Scripts\Core\SlidingDoorController.cs.meta` — Назначение требует уточнения.
 - `Assets\Scripts\Core\SpeakerMembraneReactive.cs` — Исходный код или модуль приложения.
 - `Assets\Scripts\Core\SpeakerMembraneReactive.cs.meta` — Назначение требует уточнения.
 - `Assets\Scripts\Core\SpeakerVisualBuilder.cs` — Исходный код или модуль приложения.
@@ -259,6 +145,8 @@ Generated: 2026-03-21 11:45:47
 - `Assets\Scripts\Editor\AudioPreviewUtility.cs.meta` — Назначение требует уточнения.
 - `Assets\Scripts\Editor\ClipSceneAutoSetup.cs` — Исходный код или модуль приложения.
 - `Assets\Scripts\Editor\ClipSceneAutoSetup.cs.meta` — Назначение требует уточнения.
+- `Assets\Scripts\Editor\ClipSceneTuningWindow.cs` — Исходный код или модуль приложения.
+- `Assets\Scripts\Editor\ClipSceneTuningWindow.cs.meta` — Назначение требует уточнения.
 - `Assets\Scripts\Editor\ClipSceneTunnelBuilder.cs` — Исходный код или модуль приложения.
 - `Assets\Scripts\Editor\ClipSceneTunnelBuilder.cs.meta` — Назначение требует уточнения.
 - `Assets\Scripts\Editor\CorridorFlyCameraEditor.cs` — Исходный код или модуль приложения.
@@ -296,6 +184,7 @@ Generated: 2026-03-21 11:45:47
 - `config\config.json` — Конфигурационный файл.
 ## docs
 - Папка проекта или служебная директория.
+- `docs\CLIP_UPGRADE_LOG.md` — Документация или служебный текст.
 - `docs\PROJECT_BOOTSTRAP.md` — Документация или служебный текст.
 - `docs\sample-config.json` — Конфигурационный файл.
 - `docs\TRACK_ANALYSIS_TOOL.md` — Документация или служебный текст.
@@ -339,6 +228,7 @@ Generated: 2026-03-21 11:45:47
 - `Library\Artifacts\01\012e1681df11236a164d13354d966d1c` — Назначение требует уточнения.
 - `Library\Artifacts\01\0139bbc89b66a9d8d7ce3f0f2669355a` — Назначение требует уточнения.
 - `Library\Artifacts\01\01450cdd3ab10111ccf18c42e93353d4` — Назначение требует уточнения.
+- `Library\Artifacts\01\014adc0198fa47154a018e0afe817a8e` — Назначение требует уточнения.
 - `Library\Artifacts\01\0173e0e05ea0dca3c556d52b639ceaf4` — Назначение требует уточнения.
 - `Library\Artifacts\01\017beb63766ff8f57a0cca8ac49e829f` — Назначение требует уточнения.
 - `Library\Artifacts\01\017f5a64719d037bd888bd5953e1af2f` — Назначение требует уточнения.
@@ -549,7 +439,6 @@ Generated: 2026-03-21 11:45:47
 - `Library\Artifacts\0c\0c2fca04347f3a86f42c1f345038db7c` — Назначение требует уточнения.
 - `Library\Artifacts\0c\0c31961dc1cde27dde29116a12cb7466` — Назначение требует уточнения.
 - `Library\Artifacts\0c\0c341811cab7b9f51560b6ed6b9f6891` — Назначение требует уточнения.
-- `Library\Artifacts\0c\0c3c0130cecbde6ffbd58a1bed4a6835` — Назначение требует уточнения.
 - `Library\Artifacts\0c\0c4655f439f7336e965d110e626cc9a1` — Назначение требует уточнения.
 - `Library\Artifacts\0c\0c749aee3efd939fa206ac8eed4f07f5` — Назначение требует уточнения.
 - `Library\Artifacts\0c\0c816db765704e421719ccdb4d99fe62` — Назначение требует уточнения.
@@ -800,6 +689,7 @@ Generated: 2026-03-21 11:45:47
 - `Library\Artifacts\18\188471c7773bfd88e4944ef781adc9b9` — Назначение требует уточнения.
 - `Library\Artifacts\18\18859c959760f7ec3d20bb9795ba27c3` — Назначение требует уточнения.
 - `Library\Artifacts\18\189014d3906216819309d25cf0c35dbc` — Назначение требует уточнения.
+- `Library\Artifacts\18\189c46a7bd1dce6cddd9f35f610a694e` — Назначение требует уточнения.
 - `Library\Artifacts\18\18b63108462b537e462f1a9a37cf862e` — Назначение требует уточнения.
 - `Library\Artifacts\18\18c294ad953268dfdc1df08b2fc2d824` — Назначение требует уточнения.
 - `Library\Artifacts\18\18c3a9ea98d545ee29b0d75330f02528` — Назначение требует уточнения.
@@ -1343,7 +1233,6 @@ Generated: 2026-03-21 11:45:47
 - `Library\Artifacts\35\352144688359d8fcbebc371ee532dd53` — Назначение требует уточнения.
 - `Library\Artifacts\35\352932f974bf8fdf808e5369d71b2dfa` — Назначение требует уточнения.
 - `Library\Artifacts\35\35397695b42c761f03fd085edbf11556` — Назначение требует уточнения.
-- `Library\Artifacts\35\3573fb077a91fbbe4fbbe0823ba743da` — Назначение требует уточнения.
 - `Library\Artifacts\35\357cd9f9815690c9c8f8c92221a75de7` — Назначение требует уточнения.
 - `Library\Artifacts\35\3588e55afe94321f9d8d589f2663cd9c` — Назначение требует уточнения.
 - `Library\Artifacts\35\359260e60c5347f2a88fb292077e3e12` — Назначение требует уточнения.
@@ -1547,6 +1436,7 @@ Generated: 2026-03-21 11:45:47
 - `Library\Artifacts\40\407846509b060e97f817d825c710f916` — Назначение требует уточнения.
 - `Library\Artifacts\40\407c01617425ef1f2aa5951f8904ca53` — Назначение требует уточнения.
 - `Library\Artifacts\40\407c2e6459d4ff6d6cfa16e1596ef744` — Назначение требует уточнения.
+- `Library\Artifacts\40\40a644f3782da2a4dbb944adb250fed5` — Назначение требует уточнения.
 - `Library\Artifacts\40\40a6d2c55792b2735439475fea2da4dc` — Назначение требует уточнения.
 - `Library\Artifacts\40\40b389b86a967a993baa06154ddbce76` — Назначение требует уточнения.
 - `Library\Artifacts\40\40d2595e5e7cda61d531f45cf646c839` — Назначение требует уточнения.
@@ -2197,7 +2087,6 @@ Generated: 2026-03-21 11:45:47
 - `Library\Artifacts\63\630eeb20b7c60716dc2b5012f54e8159` — Назначение требует уточнения.
 - `Library\Artifacts\63\6349e4dfbca5fce6678999acba9be326` — Назначение требует уточнения.
 - `Library\Artifacts\63\6351e01b0d4d72efb2dd0dce9b68f787` — Назначение требует уточнения.
-- `Library\Artifacts\63\6373bbb33b41febc1d99e96d0ebb9b8c` — Назначение требует уточнения.
 - `Library\Artifacts\63\63785ce76bdc28d79994275eee8526a1` — Назначение требует уточнения.
 - `Library\Artifacts\63\637bfbb7a62b638b6f453770e3586577` — Назначение требует уточнения.
 - `Library\Artifacts\63\638c4d9f3aabd37d18e807b4139047cc` — Назначение требует уточнения.
@@ -2518,6 +2407,7 @@ Generated: 2026-03-21 11:45:47
 - `Library\Artifacts\75\7527e330d366c8c79d6e2d537ce3044c` — Назначение требует уточнения.
 - `Library\Artifacts\75\752a83a16d27abca840a36282a37247e` — Назначение требует уточнения.
 - `Library\Artifacts\75\753ba2027901d02a06614b62e1af569d` — Назначение требует уточнения.
+- `Library\Artifacts\75\753e5cf5c836c8a1b90b8b44986d11d3` — Назначение требует уточнения.
 - `Library\Artifacts\75\7543e55939210c78e004d4c5af44afa3` — Назначение требует уточнения.
 - `Library\Artifacts\75\7549e0b04bdc49a3460bb36b4ea6b247` — Назначение требует уточнения.
 - `Library\Artifacts\75\754b710894e4fe9c3afed9ec7b2bc5a5` — Назначение требует уточнения.
@@ -2818,7 +2708,6 @@ Generated: 2026-03-21 11:45:47
 - `Library\Artifacts\85\853c6b2ffb2baec5f8e15963a9e35a9e` — Назначение требует уточнения.
 - `Library\Artifacts\85\855ab604ce1cdf66fa9084afadcf4c94` — Назначение требует уточнения.
 - `Library\Artifacts\85\85721409dbca0a6d21e95fcab3468ed4` — Назначение требует уточнения.
-- `Library\Artifacts\85\8595e0efd422b27e57502d60d1cca27d` — Назначение требует уточнения.
 - `Library\Artifacts\85\859a1da9cc1464f1a2fd383e36cd2c82` — Назначение требует уточнения.
 - `Library\Artifacts\85\85a72dfa4a3242c28e00237ee802a95a` — Назначение требует уточнения.
 - `Library\Artifacts\85\85aef597e6b2d6f675eb5d25d5a6f53a` — Назначение требует уточнения.
@@ -3289,7 +3178,6 @@ Generated: 2026-03-21 11:45:47
 - `Library\Artifacts\9d\9db5e9d275515c8525149d9d55de33a6` — Назначение требует уточнения.
 - `Library\Artifacts\9d\9dbb4454c6dd967b0fdcf2f452f15660` — Назначение требует уточнения.
 - `Library\Artifacts\9d\9dc19cd2761de427a42b872f568f8ec9` — Назначение требует уточнения.
-- `Library\Artifacts\9d\9dc5af2742a78a7434a5ed0a558badac` — Назначение требует уточнения.
 - `Library\Artifacts\9d\9dcbf23be7390543f0e59d892881cbb7` — Назначение требует уточнения.
 - `Library\Artifacts\9d\9dccc22a2aa25f3fd67b53a78961108b` — Назначение требует уточнения.
 - `Library\Artifacts\9d\9dd00f9c1018445c9f29f91188ec5705` — Назначение требует уточнения.
@@ -3747,6 +3635,7 @@ Generated: 2026-03-21 11:45:47
 - `Library\Artifacts\b7\b7685301e9956f0f14fb43d127ef5138` — Назначение требует уточнения.
 - `Library\Artifacts\b7\b76b2cc5c181842d671d7047656a0bf3` — Назначение требует уточнения.
 - `Library\Artifacts\b7\b76b573072b0a4227ba76b529190ba37` — Назначение требует уточнения.
+- `Library\Artifacts\b7\b7848ba2ba93ada04fac81f598114fe9` — Назначение требует уточнения.
 - `Library\Artifacts\b7\b78e49fa95bf9e4ee6a0dc5085167f7e` — Назначение требует уточнения.
 - `Library\Artifacts\b7\b79d13e6453fbe541c5ada9c29a2ff21` — Назначение требует уточнения.
 - `Library\Artifacts\b7\b79d9bba3ce3da86f2d26435d0af0f3b` — Назначение требует уточнения.
@@ -3837,7 +3726,6 @@ Generated: 2026-03-21 11:45:47
 - `Library\Artifacts\bc\bcde75c3a95991fd02e4c7367c8615c8` — Назначение требует уточнения.
 - `Library\Artifacts\bc\bce7b975512405a83999bede4c8483a4` — Назначение требует уточнения.
 - `Library\Artifacts\bc\bcee34d7dbe2c9bcb4447b5905ada410` — Назначение требует уточнения.
-- `Library\Artifacts\bc\bcf4e7e37a7d2ffacae1c89dec196c3b` — Назначение требует уточнения.
 ## Library\Artifacts\bd
 - Папка проекта или служебная директория.
 - `Library\Artifacts\bd\bd0506a633296339d3a688cb60cdc747` — Назначение требует уточнения.
@@ -4216,7 +4104,6 @@ Generated: 2026-03-21 11:45:47
 ## Library\Artifacts\d1
 - Папка проекта или служебная директория.
 - `Library\Artifacts\d1\d12bddc61d86d25c133ed317ffd8a703` — Назначение требует уточнения.
-- `Library\Artifacts\d1\d133790bd0b5377258ff572fd68677fd` — Назначение требует уточнения.
 - `Library\Artifacts\d1\d14bf586ddf28d7cd0b3f029716dfe43` — Назначение требует уточнения.
 - `Library\Artifacts\d1\d169e322ee9d82517fe0e19d95e17c29` — Назначение требует уточнения.
 - `Library\Artifacts\d1\d175ece3eb9967e08ec0cfdf2c7547f5` — Назначение требует уточнения.
@@ -4560,7 +4447,7 @@ Generated: 2026-03-21 11:45:47
 - `Library\Artifacts\e4\e40f7a1a40f1f3311cfef942c190ec27` — Назначение требует уточнения.
 - `Library\Artifacts\e4\e41bd6db7e19e03833e5c87136de030e` — Назначение требует уточнения.
 - `Library\Artifacts\e4\e423d078f31f88aadc1e42b57b7f96db` — Назначение требует уточнения.
-- `Library\Artifacts\e4\e4269bfac040f37f90edb7233274acbb` — Назначение требует уточнения.
+- `Library\Artifacts\e4\e42ad9beb23d80ef3d56cd22b3e6c0f2` — Назначение требует уточнения.
 - `Library\Artifacts\e4\e432743a3f1501628e8175e8bee1adec` — Назначение требует уточнения.
 - `Library\Artifacts\e4\e43bbcf716b0e2cfe2e186bbc82d095f` — Назначение требует уточнения.
 - `Library\Artifacts\e4\e445c6627048719211727af302bbeff7` — Назначение требует уточнения.
@@ -4573,6 +4460,7 @@ Generated: 2026-03-21 11:45:47
 - `Library\Artifacts\e4\e481a0db30b6c180d76d00ce2e14f3eb` — Назначение требует уточнения.
 - `Library\Artifacts\e4\e485069caac2cc486e0f1cc159d45d6a` — Назначение требует уточнения.
 - `Library\Artifacts\e4\e4952c94886a553bc140792c001160bd` — Назначение требует уточнения.
+- `Library\Artifacts\e4\e4ab6dd011ee14c66139882a8cc8349c` — Назначение требует уточнения.
 - `Library\Artifacts\e4\e4c1f2a5c7d36c07285d4fc2e17e716f` — Назначение требует уточнения.
 - `Library\Artifacts\e4\e4c6474a4155e53da87faec522b6e564` — Назначение требует уточнения.
 - `Library\Artifacts\e4\e4ccef3ffe4efa4bbebe2a72c1db0996` — Назначение требует уточнения.
@@ -4657,7 +4545,6 @@ Generated: 2026-03-21 11:45:47
 - `Library\Artifacts\e8\e884fdeacf1a9e0e8a6c5770ee1baa76` — Назначение требует уточнения.
 - `Library\Artifacts\e8\e892b79ae151899f69813899bf35f506` — Назначение требует уточнения.
 - `Library\Artifacts\e8\e895324518788c5036dde3efff212607` — Назначение требует уточнения.
-- `Library\Artifacts\e8\e8a04ff2f5baa6e26bcaf6935c3b4180` — Назначение требует уточнения.
 - `Library\Artifacts\e8\e8a4432780e6559a33588725c4cc21f3` — Назначение требует уточнения.
 - `Library\Artifacts\e8\e8b63521ec0e6442e8d0946f2397b887` — Назначение требует уточнения.
 - `Library\Artifacts\e8\e8b93c5c205a263ed0774cd31b5057db` — Назначение требует уточнения.
@@ -5034,6 +4921,7 @@ Generated: 2026-03-21 11:45:47
 - Папка проекта или служебная директория.
 - `Library\Artifacts\fd\fd0ac06033e7973e1201cc0bd0a68c42` — Назначение требует уточнения.
 - `Library\Artifacts\fd\fd11527123421e17e03d3a422b7a4d7c` — Назначение требует уточнения.
+- `Library\Artifacts\fd\fd16aaee55171299e6eaf5bbaaebb329` — Назначение требует уточнения.
 - `Library\Artifacts\fd\fd1a061d8d1a0da8454962250e5facf4` — Назначение требует уточнения.
 - `Library\Artifacts\fd\fd21b4191a27a625201cdd92d299eeba` — Назначение требует уточнения.
 - `Library\Artifacts\fd\fd29934b2f56762f57617161164b9fa7` — Назначение требует уточнения.
@@ -18057,6 +17945,8 @@ Generated: 2026-03-21 11:45:47
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\18418a0b186537603a3b077f748a4dd7.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\1c5293f406a037d644c1f01bacb29bf7.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\1e2ccde55759c00d6449f0784abfa14a.bin` — Назначение требует уточнения.
+- `Library\ShaderCache\builtin\unity_builtin_extra0000\00\1e7d8de50c7c87688209b577c4192f28.bin` — Назначение требует уточнения.
+- `Library\ShaderCache\builtin\unity_builtin_extra0000\00\23ad14ec184983a54d101f52366cec0e.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\2c3c6ac08bcdcfc8946e7351b6c50a7a.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\32a55a7a96623d745523d4777ecaa321.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\3b838aea56b0241b7af7a482085adb2b.bin` — Назначение требует уточнения.
@@ -18064,14 +17954,18 @@ Generated: 2026-03-21 11:45:47
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\462047f61f2f9ea47b3acb3e22d19408.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\47b77cf668ec710fd35eab2234fc6e92.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\495ae53b853bf62287f0ac2e524c5edb.bin` — Назначение требует уточнения.
+- `Library\ShaderCache\builtin\unity_builtin_extra0000\00\4aac671c6a8d007f3b8d6c77e4e54229.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\4fa75f07e6a8127e30055dd8a2b563ca.bin` — Назначение требует уточнения.
+- `Library\ShaderCache\builtin\unity_builtin_extra0000\00\50d2a14d998a303d65335c7757b8e314.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\515138bb6edea74fd2c343fb70546010.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\51ecda1dc893593a30ac1c73251abdf1.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\53d08d6ce3147cb65e77b27b64991493.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\53f00580018718e3568874884282def6.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\55e03cc4a16acca1e7560bfb709d635a.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\592eba3064f889cb634af62ede9cebc1.bin` — Назначение требует уточнения.
+- `Library\ShaderCache\builtin\unity_builtin_extra0000\00\59963cfed1450817e392b644b8d6e6bb.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\5bc030179653497128ba31377836409c.bin` — Назначение требует уточнения.
+- `Library\ShaderCache\builtin\unity_builtin_extra0000\00\5d5e08774774fb91caacb1bd0d776925.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\607f3b2eaf75b1fd4d729b3b4b0a1086.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\61770b88285d5e13ad93724a9120e63c.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\638b3c1b30af1c3051c85b45b306e4c4.bin` — Назначение требует уточнения.
@@ -18080,11 +17974,14 @@ Generated: 2026-03-21 11:45:47
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\6eb5ed01007f322426edbccf6e80d69b.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\8117e64dcfbcaa8d7fdf2c1363eee763.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\8315ed4cb8b9a9c33af8b61955413cfb.bin` — Назначение требует уточнения.
+- `Library\ShaderCache\builtin\unity_builtin_extra0000\00\8580b605a9d3fb19c0e247daf72c7aeb.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\85aa7757f6f2fa531ae3b494826b0e19.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\87f7e9c1c7bea81cb34bb529139e9a8e.bin` — Назначение требует уточнения.
+- `Library\ShaderCache\builtin\unity_builtin_extra0000\00\8e2fc1957559ebac1b69bd3bdc9cd172.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\9082ffc71418eb14bded3cdb0965bdfd.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\91aeec9265d463fac5da63e285e27084.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\972c88a09187a388a70318d8c5ddff3d.bin` — Назначение требует уточнения.
+- `Library\ShaderCache\builtin\unity_builtin_extra0000\00\989b7b841ea626b62e6ba28d81bb4a14.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\9c51eb4ec77f1206949be2997d1524a6.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\9eb3a0cfc92d2bdb4d5331ad6d25a039.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\a006ee7382483017470d7ea588885574.bin` — Назначение требует уточнения.
@@ -18093,9 +17990,12 @@ Generated: 2026-03-21 11:45:47
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\aef6236f821ccfecf59f9c4d1552548f.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\be47a0d1751787356ca7a09b0b1802cd.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\c8b9d0a43b572bfa897ee0d3d89b47ba.bin` — Назначение требует уточнения.
+- `Library\ShaderCache\builtin\unity_builtin_extra0000\00\cb4ad7cc4f16b410bcd34faba5bb8897.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\cc730513c49ab357ec55fb65a54e1518.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\ce7fb826f83e44fda142bf022d37290d.bin` — Назначение требует уточнения.
+- `Library\ShaderCache\builtin\unity_builtin_extra0000\00\cf096b7662f2c491b17e54a6bad8a5d2.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\d9b83e83ef75ad9a4b882cba2de6c949.bin` — Назначение требует уточнения.
+- `Library\ShaderCache\builtin\unity_builtin_extra0000\00\e434e60a54261a436c14822a8c14b376.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\e52aae31f4d5e6ef32ae101692e76acf.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\e68c4a3918819e1afa753a83fb43b175.bin` — Назначение требует уточнения.
 - `Library\ShaderCache\builtin\unity_builtin_extra0000\00\ea3217ed4f2f25c842adadbce08f90ab.bin` — Назначение требует уточнения.
@@ -18145,10 +18045,17 @@ Generated: 2026-03-21 11:45:47
 - Папка проекта или служебная директория.
 ## Library\TempArtifacts\Primary
 - Папка проекта или служебная директория.
+## Library\UIElements
+- Папка проекта или служебная директория.
+## Library\UIElements\EditorWindows
+- Папка проекта или служебная директория.
+- `Library\UIElements\EditorWindows\UnityEditor.InspectorWindow.pref` — Назначение требует уточнения.
 ## Logs
 - Папка проекта или служебная директория.
-- `Logs\AssetImportWorker0-prev.log` — Назначение требует уточнения.
-- `Logs\AssetImportWorker1-prev.log` — Назначение требует уточнения.
+## Logs\backup-fallback
+- Папка проекта или служебная директория.
+- `Logs\backup-fallback\projectopsutility-backup-20260321-120643.zip` — Назначение требует уточнения.
+- `Logs\backup-fallback\projectopsutility-backup-20260321-120644.zip` — Назначение требует уточнения.
 - `Logs\Packages-Update.log` — Назначение требует уточнения.
 - `Logs\shadercompiler-UnityShaderCompiler.exe0.log` — Назначение требует уточнения.
 - `Logs\utility_20260318.log` — Назначение требует уточнения.
@@ -18169,8 +18076,11 @@ Generated: 2026-03-21 11:45:47
 ## output
 - Папка проекта или служебная директория.
 - `output\ASSISTANT_GUIDE.md` — Документация или служебный текст.
+## output\backup-fallback
+- Папка проекта или служебная директория.
 - `output\FILEMAP.md` — Документация или служебный текст.
 - `output\PROJECT_INFO.md` — Документация или служебный текст.
+- `output\test-archive.zip` — Назначение требует уточнения.
 - `output\TODO_PROJECT.md` — Документация или служебный текст.
 - `output\TREE.txt` — Документация или служебный текст.
 ## Packages
@@ -18210,13 +18120,18 @@ Generated: 2026-03-21 11:45:47
 - `run.bat` — Скрипт или точка автоматизации.
 ## Temp
 - Папка проекта или служебная директория.
+## Temp\__Backupscenes
+- Папка проекта или служебная директория.
+- `Temp\__Backupscenes\0.backup` — Назначение требует уточнения.
 ## Temp\bin
 - Папка проекта или служебная директория.
 ## Temp\bin\Debug
 - Папка проекта или служебная директория.
 - `Temp\bin\Debug\Assembly-CSharp.dll` — Назначение требует уточнения.
 - `Temp\bin\Debug\Assembly-CSharp.pdb` — Назначение требует уточнения.
-- `Temp\FSTimeGet-bd11b16c7e875a242a48d6f33a74ff90` — Назначение требует уточнения.
+- `Temp\bin\Debug\Assembly-CSharp-Editor.dll` — Назначение требует уточнения.
+- `Temp\bin\Debug\Assembly-CSharp-Editor.pdb` — Назначение требует уточнения.
+- `Temp\FSTimeGet-1cb261d62437ade4cba95fbdd97adf11` — Назначение требует уточнения.
 ## Temp\ProcessJobs
 - Папка проекта или служебная директория.
 - `Temp\UnityLockfile` — Назначение требует уточнения.
