@@ -49,7 +49,7 @@ public class SpeakerVisualBuilder : MonoBehaviour
         {
             if (runtimeMaterials[i] != null)
             {
-                Destroy(runtimeMaterials[i]);
+                SafeDestroy(runtimeMaterials[i]);
             }
         }
 
@@ -127,11 +127,28 @@ public class SpeakerVisualBuilder : MonoBehaviour
             Collider collider = child.GetComponent<Collider>();
             if (collider != null)
             {
-                Destroy(collider);
+                SafeDestroy(collider);
             }
         }
 
         return child;
+    }
+
+    private void SafeDestroy(Object target)
+    {
+        if (target == null)
+        {
+            return;
+        }
+
+        if (Application.isPlaying)
+        {
+            Destroy(target);
+        }
+        else
+        {
+            DestroyImmediate(target);
+        }
     }
 
     private void ConfigurePart(Transform part, Vector3 localPosition, Quaternion localRotation, Vector3 localScale)

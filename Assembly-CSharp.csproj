@@ -60,18 +60,23 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Tools\Unity.SourceGenerators\Unity.Properties.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\Scripts\Core\FlightSequenceController.cs" />
     <Compile Include="Assets\Scripts\Core\SceneBootstrap.cs" />
+    <Compile Include="Assets\Scripts\Core\FlightSpeedRuntimeUI.cs" />
     <Compile Include="Assets\Scripts\Core\InfiniteTunnelController.cs" />
     <Compile Include="Assets\Scripts\Core\SpeakerMembraneReactive.cs" />
     <Compile Include="Assets\Scripts\Core\LaserBeamReactive.cs" />
     <Compile Include="Assets\Scripts\Core\MusicPlayerController.cs" />
+    <Compile Include="Assets\Scripts\Core\SlidingDoorController.cs" />
     <Compile Include="Assets\Scripts\Core\EmissionReactive.cs" />
     <Compile Include="Assets\Scripts\Core\AudioReactiveController.cs" />
+    <Compile Include="Assets\Scripts\Core\ClipCinematicDirector.cs" />
     <Compile Include="Assets\Scripts\Core\BeatPulse.cs" />
     <Compile Include="Assets\Scripts\Core\LightReactive.cs" />
     <Compile Include="Assets\Scripts\Core\BeatManager.cs" />
     <Compile Include="Assets\Scripts\Core\SpeakerVisualBuilder.cs" />
     <Compile Include="Assets\Scripts\Core\CorridorFlyCamera.cs" />
+    <Compile Include="Assets\Scripts\Core\OrbFieldController.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

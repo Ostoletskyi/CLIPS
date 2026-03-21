@@ -64,6 +64,7 @@
     <Compile Include="Assets\Scripts\Editor\ClipSceneAutoSetup.cs" />
     <Compile Include="Assets\Scripts\Editor\CorridorFlyCameraEditor.cs" />
     <Compile Include="Assets\Scripts\Editor\InfiniteTunnelControllerEditor.cs" />
+    <Compile Include="Assets\Scripts\Editor\ClipSceneTuningWindow.cs" />
     <Compile Include="Assets\Scripts\Editor\TrackAnalysisModels.cs" />
     <Compile Include="Assets\Scripts\Editor\ClipSceneTunnelBuilder.cs" />
     <Compile Include="Assets\Scripts\Editor\LaserBeamReactiveEditor.cs" />

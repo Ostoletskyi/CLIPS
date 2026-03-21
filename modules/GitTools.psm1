@@ -239,9 +239,10 @@ function Get-GitAheadBehind {
 
 function Get-GitWorkingTreeStats {
     param(
-        [Parameter(Mandatory = $true)]
-        [string[]]$StatusLines,
-        [string[]]$ConflictFiles
+        [AllowEmptyCollection()]
+        [string[]]$StatusLines = @(),
+        [AllowEmptyCollection()]
+        [string[]]$ConflictFiles = @()
     )
 
     $modified = 0
@@ -410,9 +411,12 @@ function Show-GitAnalysis {
     }
     Write-Host ''
     Write-CardHeader -Title 'Анализ состояния Git' -Tone $tone -Width 68
-    Write-InfoPair -Label 'Проект' -Value $Analysis.ProjectPath -LabelColor DarkGray -ValueColor Gray
-    Write-InfoPair -Label 'Ветка' -Value $Analysis.Branch -LabelColor DarkGray -ValueColor Gray
-    Write-InfoPair -Label 'Remote' -Value $Analysis.Remote -LabelColor DarkGray -ValueColor Gray
+    $projectText = if ([string]::IsNullOrWhiteSpace($Analysis.ProjectPath)) { 'not set' } else { $Analysis.ProjectPath }
+    $branchText = if ([string]::IsNullOrWhiteSpace($Analysis.Branch)) { 'unknown' } else { $Analysis.Branch }
+    $remoteText = if ([string]::IsNullOrWhiteSpace($Analysis.Remote)) { 'not set' } else { $Analysis.Remote }
+    Write-InfoPair -Label 'Проект' -Value $projectText -LabelColor DarkGray -ValueColor Gray
+    Write-InfoPair -Label 'Ветка' -Value $branchText -LabelColor DarkGray -ValueColor Gray
+    Write-InfoPair -Label 'Remote' -Value $remoteText -LabelColor DarkGray -ValueColor Gray
     Write-Host ''
     Write-Host ' Рабочее дерево:' -ForegroundColor Cyan
     Write-BulletList -Items @(

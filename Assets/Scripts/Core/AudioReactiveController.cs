@@ -37,10 +37,12 @@ public class AudioReactiveController : MonoBehaviour
     public AudioSource audioSource;
     public TextAsset analysisJson;
     public UnityEvent onPeak;
+    public UnityEvent onBeat;
     public FloatEvent onEnergy;
 
     private AnalysisData analysisData;
     private int peakIndex;
+    private int beatIndex;
     private int energyIndex;
     private float lastTime = -1f;
 
@@ -84,6 +86,7 @@ public class AudioReactiveController : MonoBehaviour
         onEnergy?.Invoke(Mathf.Clamp01(energyValue));
 
         TriggerPendingPeaks(currentTime);
+        TriggerPendingBeats(currentTime);
         lastTime = currentTime;
     }
 
@@ -122,6 +125,20 @@ public class AudioReactiveController : MonoBehaviour
         }
     }
 
+    private void TriggerPendingBeats(float currentTime)
+    {
+        if (analysisData.beatTimes == null || analysisData.beatTimes.Length == 0)
+        {
+            return;
+        }
+
+        while (beatIndex < analysisData.beatTimes.Length && analysisData.beatTimes[beatIndex] <= currentTime)
+        {
+            onBeat?.Invoke();
+            beatIndex++;
+        }
+    }
+
     private float EvaluateEnergy(float currentTime)
     {
         if (analysisData.energyFrames == null || analysisData.energyFrames.Length == 0)
@@ -154,6 +171,7 @@ public class AudioReactiveController : MonoBehaviour
     private void ResetPlaybackState()
     {
         peakIndex = 0;
+        beatIndex = 0;
         energyIndex = 0;
         lastTime = -1f;
     }

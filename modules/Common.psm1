@@ -15,6 +15,24 @@ function Ensure-Directory {
     }
 }
 
+function Test-DirectoryWriteAccess {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$Path
+    )
+
+    try {
+        Ensure-Directory -Path $Path
+        $probePath = Join-Path $Path ("write_probe_{0}.tmp" -f ([guid]::NewGuid().ToString('N')))
+        Set-Content -Path $probePath -Value 'probe' -Encoding ASCII -ErrorAction Stop
+        Remove-Item -Path $probePath -Force -ErrorAction Stop
+        return $true
+    }
+    catch {
+        return $false
+    }
+}
+
 function Initialize-ConsoleEncoding {
     $utf8 = New-Object System.Text.UTF8Encoding($false)
     [Console]::InputEncoding = $utf8
@@ -76,8 +94,18 @@ function New-UtilityBackupArchive {
         throw 'Не найдены файлы для сборки backup-архива.'
     }
 
+    $targetBackupPath = $BackupPath
+    if (-not (Test-DirectoryWriteAccess -Path $targetBackupPath)) {
+        $targetBackupPath = Join-Path $RootPath 'logs\backup-fallback'
+        Ensure-Directory -Path $targetBackupPath
+        if (-not (Test-DirectoryWriteAccess -Path $targetBackupPath)) {
+            throw "Нет доступа на запись ни в '$BackupPath', ни в '$targetBackupPath'."
+        }
+        Write-Log -Message ("Каталог BACKUP недоступен для записи. Используется fallback: {0}" -f $targetBackupPath) -Level WARN -LogFile $LogFile
+    }
+
     $timestamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-    $archivePath = Join-Path $BackupPath ("projectopsutility-backup-{0}.zip" -f $timestamp)
+    $archivePath = Join-Path $targetBackupPath ("projectopsutility-backup-{0}.zip" -f $timestamp)
     Write-Log -Message ("Создание backup-архива: {0}" -f $archivePath) -LogFile $LogFile
 
     Compress-Archive -Path $resolvedItems.ToArray() -DestinationPath $archivePath -CompressionLevel Optimal -Force
@@ -154,7 +182,12 @@ function Write-Log {
 
     $line = "[{0}] [{1}] {2}" -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $Level, $Message
     if ($LogFile) {
-        Add-Content -Path $LogFile -Value $line -Encoding UTF8
+        try {
+            Add-Content -Path $LogFile -Value $line -Encoding UTF8 -ErrorAction Stop
+        }
+        catch {
+            # Logging must not interrupt the utility flow.
+        }
     }
 }
 
@@ -198,10 +231,15 @@ function Write-InfoPair {
         [Parameter(Mandatory = $true)]
         [string]$Label,
         [Parameter(Mandatory = $true)]
+        [AllowEmptyString()]
         [string]$Value,
         [ConsoleColor]$LabelColor = [ConsoleColor]::DarkGray,
         [ConsoleColor]$ValueColor = [ConsoleColor]::Gray
     )
+
+    if ($null -eq $Value) {
+        $Value = ''
+    }
 
     Write-Host (' {0,-12}: ' -f $Label) -NoNewline -ForegroundColor $LabelColor
     Write-Host $Value -ForegroundColor $ValueColor
@@ -209,8 +247,8 @@ function Write-InfoPair {
 
 function Write-BulletList {
     param(
-        [Parameter(Mandatory = $true)]
-        [string[]]$Items,
+        [AllowEmptyCollection()]
+        [string[]]$Items = @(),
         [ConsoleColor]$BulletColor = [ConsoleColor]::DarkGray,
         [ConsoleColor]$TextColor = [ConsoleColor]::Gray
     )

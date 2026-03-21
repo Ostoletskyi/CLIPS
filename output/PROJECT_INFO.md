@@ -1,9 +1,9 @@
 ﻿# PROJECT INFO
 
-- ProjectPath: `C:\Users\ostol\ProjectOpsUtility`
-- GeneratedAt: 2026-03-18 22:44:25
-- GitRemote: not set
-- Branch: unknown
+- ProjectPath: `C:\Projects\CLIPS\ProjectOpsUtility\Afrika - Ave Matanga`
+- GeneratedAt: 2026-03-21 11:45:52
+- GitRemote: https://github.com/Ostoletskyi/CLIPS
+- Branch: master
 - PowerShell: 5.1.26100.7920
 - GitAvailable: True
 - NodeAvailable: True

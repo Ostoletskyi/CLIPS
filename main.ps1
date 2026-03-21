@@ -610,7 +610,12 @@ function Reset-ConfigOperation {
 }
 
 function Invoke-GitAnalysisOperation {
-    $analysis = Get-GitAnalysis -Config $script:Config -LogFile $script:LogFile
+    $analysis = $null
+    try {
+        $analysis = Get-GitAnalysis -Config $script:Config -LogFile $script:LogFile
+    }
+    catch {}
+
     $operation = New-Operation -Id 'git.analysis' -Name 'Анализ Git-состояния' -Level 'INFO' -Description 'Проводит интерпретированный анализ состояния git-репозитория и выдаёт понятную рекомендацию.' -WhatWillBeDone @(
         'Будет проверено наличие репозитория и при необходимости выполнен fetch.'
         'Будут собраны branch, ahead/behind, состояние файлов и последний commit.'
@@ -620,13 +625,15 @@ function Invoke-GitAnalysisOperation {
         'Будет сформирована рекомендация следующего шага.'
     ) -Risks @(
         'При включённом AutoFetchBeforeGitAnalysis операция обращается к remote.'
-    ) -RecommendedStepText 'Нет.' -RecommendedActionId $analysis.RecommendedActionId -RecommendedActionName $analysis.RecommendedActionName
+    ) -RecommendedStepText 'Нет.' -RecommendedActionId $(if ($analysis) { $analysis.RecommendedActionId } else { $null }) -RecommendedActionName $(if ($analysis) { $analysis.RecommendedActionName } else { $null })
 
     Invoke-ManagedOperation -Operation $operation -Action {
         $currentAnalysis = Get-GitAnalysis -Config $script:Config -LogFile $script:LogFile
         Show-GitAnalysis -Analysis $currentAnalysis
     } -RecommendedAction {
-        Invoke-AppAction -ActionId $analysis.RecommendedActionId
+        if ($analysis -and $analysis.RecommendedActionId) {
+            Invoke-AppAction -ActionId $analysis.RecommendedActionId
+        }
     } -ReanalyzeGitAfterRecommended
 }
 
