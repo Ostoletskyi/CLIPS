@@ -5,39 +5,47 @@ public class LightReactive : MonoBehaviour
     public Light targetLight;
 
     [Header("Energy")]
-    public float baseIntensity = 1f;
-    public float energyMultiplier = 4f;
+    public float baseIntensity = 0.4f;
+    public float energyMultiplier = 1.6f;
     public float smoothSpeed = 5f;
+    public float maxIntensity = 2.5f;
 
     [Header("Peak")]
-    public float peakBoost = 3f;
-    public float peakDecay = 5f;
+    public float peakBoost = 0.9f;
+    public float peakDecay = 6f;
 
     private float currentEnergy;
     private float peakValue;
 
+    private void Awake()
+    {
+        if (targetLight == null)
+        {
+            targetLight = GetComponent<Light>();
+        }
+    }
+
     public void OnEnergy(float value)
     {
-        currentEnergy = value;
+        currentEnergy = Mathf.Clamp01(value);
     }
 
     public void OnPeak()
     {
-        peakValue = peakBoost;
+        peakValue = Mathf.Max(peakValue, peakBoost);
     }
 
-    void Update()
+    private void Update()
     {
         if (targetLight == null)
+        {
             return;
+        }
 
-        // плавная энергия
         float target = baseIntensity + currentEnergy * energyMultiplier;
-
-        // пики
         peakValue = Mathf.Lerp(peakValue, 0f, Time.deltaTime * peakDecay);
-
         target += peakValue;
+        target = Mathf.Clamp(target, 0f, Mathf.Max(baseIntensity, maxIntensity));
 
         targetLight.intensity = Mathf.Lerp(targetLight.intensity, target, Time.deltaTime * smoothSpeed);
     }

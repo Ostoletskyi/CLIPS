@@ -14,6 +14,11 @@ public class BeatPulse : MonoBehaviour
 
     public void Pulse()
     {
+        if (!isActiveAndEnabled)
+        {
+            return;
+        }
+
         if (pulseCoroutine != null)
         {
             StopCoroutine(pulseCoroutine);
