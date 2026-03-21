@@ -953,6 +953,20 @@ function Invoke-EnvironmentDiagnosticsOperation {
     }
 }
 
+function Invoke-UtilityBackupBuildOperation {
+    $operation = New-Operation -Id 'backup.build' -Name 'Сборка backup утилиты' -Level 'CHANGE' -Description 'Собирает zip-архив самой утилиты в директории BACKUP.' -WhatWillBeDone @(
+        'Будет подготовлен архив с основными файлами утилиты: main.ps1, modules, config, docs, output и служебными файлами.'
+        'Архив будет сохранён в папке BACKUP с timestamp в имени.'
+    ) -ExpectedResult @('Появится новый zip-архив, пригодный для ручного восстановления утилиты.') -Risks @(
+        'Архив не включает временные и тяжёлые рабочие директории вроде .git, Library, obj и logs.'
+    ) -RecommendedStepText 'Нет.' -RecommendedActionId $null -RecommendedActionName $null
+
+    Invoke-ManagedOperation -Operation $operation -Action {
+        $archivePath = New-UtilityBackupArchive -RootPath $script:Environment.RootPath -BackupPath $script:Environment.BackupPath -LogFile $script:LogFile
+        return ('Backup собран: {0}' -f $archivePath)
+    }
+}
+
 function Invoke-AppAction {
     param(
         [Parameter(Mandatory = $true)]
@@ -968,6 +982,7 @@ function Invoke-AppAction {
         'git.conflicts' { Invoke-GitConflictMenu }
         'git.remotes' { Invoke-GitRemotesOperation }
         'git.analysis' { Invoke-GitAnalysisOperation }
+        'backup.build' { Invoke-UtilityBackupBuildOperation }
         'codex.diagnostics' { Invoke-CodexDiagnosticsOperation }
         'config.show' { Show-ConfigOperation }
         'settings.scan' { Invoke-SettingsScanOperation }
@@ -1053,13 +1068,14 @@ function Start-Utility {
     Set-UiContext -Breadcrumb 'Главное меню' -MenuStack (Get-MainMenuStack)
     while ($true) {
         Render-CurrentScreen -PanelTitle 'Выберите действие'
-        $choice = Read-MenuChoice -AllowedChoices @('1', '2', '3', '4', '5', '0')
+        $choice = Read-MenuChoice -AllowedChoices @('1', '2', '3', '4', '5', '6', '0')
         switch ($choice) {
             '1' { Show-SettingsMenuLoop; Set-UiContext -Breadcrumb 'Главное меню' -MenuStack (Get-MainMenuStack) }
             '2' { Show-GitMenuLoop; Set-UiContext -Breadcrumb 'Главное меню' -MenuStack (Get-MainMenuStack) }
             '3' { Show-CodexMenuLoop; Set-UiContext -Breadcrumb 'Главное меню' -MenuStack (Get-MainMenuStack) }
             '4' { Show-MapMenuLoop; Set-UiContext -Breadcrumb 'Главное меню' -MenuStack (Get-MainMenuStack) }
             '5' { Invoke-EnvironmentDiagnosticsOperation }
+            '6' { Invoke-UtilityBackupBuildOperation }
             '0' {
                 Write-Log -Message 'Utility finished by user.' -LogFile $script:LogFile
                 return

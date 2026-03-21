@@ -26,15 +26,62 @@ function Initialize-UtilityEnvironment {
     $root = Get-UtilityRoot
     $logs = Join-Path $root 'logs'
     $output = Join-Path $root 'output'
+    $backup = Join-Path $root 'BACKUP'
 
     Ensure-Directory -Path $logs
     Ensure-Directory -Path $output
+    Ensure-Directory -Path $backup
 
     return [pscustomobject]@{
         RootPath   = $root
         LogsPath   = $logs
         OutputPath = $output
+        BackupPath = $backup
     }
+}
+
+function New-UtilityBackupArchive {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$RootPath,
+        [Parameter(Mandatory = $true)]
+        [string]$BackupPath,
+        [string]$LogFile
+    )
+
+    Ensure-Directory -Path $BackupPath
+
+    $itemsToPack = @(
+        'main.ps1',
+        'run.bat',
+        'README.md',
+        '.gitignore',
+        '.vsconfig',
+        'Afrika - Ave Matanga.sln',
+        'config',
+        'docs',
+        'modules',
+        'output'
+    )
+
+    $resolvedItems = New-Object System.Collections.Generic.List[string]
+    foreach ($item in $itemsToPack) {
+        $candidate = Join-Path $RootPath $item
+        if (Test-Path -LiteralPath $candidate) {
+            $resolvedItems.Add($candidate) | Out-Null
+        }
+    }
+
+    if ($resolvedItems.Count -eq 0) {
+        throw 'Не найдены файлы для сборки backup-архива.'
+    }
+
+    $timestamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $archivePath = Join-Path $BackupPath ("projectopsutility-backup-{0}.zip" -f $timestamp)
+    Write-Log -Message ("Создание backup-архива: {0}" -f $archivePath) -LogFile $LogFile
+
+    Compress-Archive -Path $resolvedItems.ToArray() -DestinationPath $archivePath -CompressionLevel Optimal -Force
+    return $archivePath
 }
 
 function Test-PathContainsCyrillic {

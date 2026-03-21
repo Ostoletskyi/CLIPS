@@ -104,6 +104,26 @@ function Get-GitRemoteUrlActual {
     }
 }
 
+function Ensure-GitOriginRemote {
+    param(
+        [Parameter(Mandatory = $true)]
+        [psobject]$Config,
+        [string]$LogFile
+    )
+
+    $existingRemote = Invoke-Git -Config $Config -Arguments @('remote', 'get-url', 'origin') -LogFile $LogFile -IgnoreExitCode
+    if ($existingRemote.Success -and -not [string]::IsNullOrWhiteSpace($existingRemote.StdOut)) {
+        return $existingRemote.StdOut.Trim()
+    }
+
+    if ([string]::IsNullOrWhiteSpace($Config.GitRemoteUrl)) {
+        throw 'Remote origin не настроен, и GitRemoteUrl отсутствует в конфиге. Сначала задайте GitRemoteUrl или добавьте remote origin вручную.'
+    }
+
+    Invoke-Git -Config $Config -Arguments @('remote', 'add', 'origin', $Config.GitRemoteUrl) -LogFile $LogFile | Out-Null
+    return $Config.GitRemoteUrl.Trim()
+}
+
 function Get-GitConflictFiles {
     param(
         [Parameter(Mandatory = $true)]
@@ -467,6 +487,8 @@ function Invoke-GitPushSafe {
         Invoke-Git -Config $Config -Arguments @('add', '-A') -LogFile $LogFile | Out-Null
         Invoke-Git -Config $Config -Arguments @('commit', '-m', $message) -LogFile $LogFile | Out-Null
     }
+
+    Ensure-GitOriginRemote -Config $Config -LogFile $LogFile | Out-Null
 
     try {
         return Invoke-Git -Config $Config -Arguments @('push', '-u', 'origin', $branch) -LogFile $LogFile
