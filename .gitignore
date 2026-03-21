@@ -1,28 +1,45 @@
-[Ll]ibrary/
-[Tt]emp/
-[Oo]bj/
-[Bb]uild/
-[Bb]uilds/
-[Ll]ogs/
-[Uu]serSettings/
-[Mm]emoryCaptures/
-[Rr]ecordings/
+# Unity Cache / Generated
+Library/
+Temp/
+Obj/
+Build/
+Builds/
+Logs/
+UserSettings/
+MemoryCaptures/
+Recordings/
+
+# Unity Addressables / Cache
 ServerData/
-.vs/
+
+# Crash / Diagnostics
+crashlytics-build.properties
+
+# Unity auto-generated
+*.apk
+*.aab
+*.unitypackage
+
+# Addressables / AssetBundles
+Assets/StreamingAssets/aa/
+
+# Cache server
+Cache/
+
+# Rider / VS additional
 .idea/
-*.csproj
-*.unityproj
-*.sln
-*.suo
-*.tmp
-*.user
-*.userprefs
-*.pidb
-*.booproj
-*.svd
-*.pdb
-*.mdb
-*.opendb
-*.VC.db
-.DS_Store
-Thumbs.db
+.vscode/
+
+# Backup files (часто забывают)
+*.bak
+*.backup
+*.old
+*.orig
+
+# Large temporary exports
+*.zip
+*.rar
+*.7z
+
+# OS
+ehthumbs.dbv
