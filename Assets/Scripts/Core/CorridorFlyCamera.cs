@@ -40,6 +40,16 @@ public class CorridorFlyCamera : MonoBehaviour
     public float positionSmoothTime = 0.18f;
     public float rotationSmoothSpeed = 7f;
 
+    [Header("Manual Control")]
+    public bool enableManualInput = true;
+    public float inputSensitivity = 1f;
+    public float moveAcceleration = 8f;
+    public float moveDamping = 6f;
+    public float maxMoveSpeed = 3.2f;
+    public float rollAcceleration = 46f;
+    public float rollDamping = 7f;
+    public float maxRollSpeed = 48f;
+
     [Header("Corridor Bounds")]
     public bool clampToCorridor = true;
     public Vector2 corridorHalfExtents = new Vector2(3.1f, 1.85f);
@@ -61,6 +71,10 @@ public class CorridorFlyCamera : MonoBehaviour
     private float peakSpeed;
     private float smoothedSequenceSpeed = 1f;
     private float currentForwardSpeed;
+    private Vector2 manualPlanarOffset;
+    private Vector2 manualPlanarVelocity;
+    private float manualRoll;
+    private float manualRollVelocity;
 
     public float BaseSpeed
     {
@@ -85,6 +99,10 @@ public class CorridorFlyCamera : MonoBehaviour
         smoothedSequenceSpeed = Mathf.Max(0.05f, sequenceSpeedMultiplier);
         smoothedPosition = GetCurrentPosition();
         positionVelocity = Vector3.zero;
+        manualPlanarOffset = Vector2.zero;
+        manualPlanarVelocity = Vector2.zero;
+        manualRoll = 0f;
+        manualRollVelocity = 0f;
     }
 
     public void OnEnergy(float value)
@@ -244,6 +262,7 @@ public class CorridorFlyCamera : MonoBehaviour
         elapsedTime += Time.deltaTime;
         peakSpeed = Mathf.Lerp(peakSpeed, 0f, Time.deltaTime * peakDecay);
         smoothedSequenceSpeed = Mathf.Lerp(smoothedSequenceSpeed, Mathf.Max(0f, sequenceSpeedMultiplier), Time.deltaTime * sequenceSpeedSmooth);
+        UpdateManualInput();
 
         currentForwardSpeed = speed * Mathf.Max(0.05f, runtimeSpeedMultiplier) * Mathf.Max(0f, smoothedSequenceSpeed) + currentEnergy * energySpeedBoost + peakSpeed;
         travelDistance += currentForwardSpeed * Time.deltaTime;
@@ -256,10 +275,10 @@ public class CorridorFlyCamera : MonoBehaviour
             0f);
 
         Vector3 corridorCenter = basePosition + normalizedDirection * travelDistance;
-        Vector3 targetPosition = corridorCenter + swayOffset;
+        Vector3 targetPosition = corridorCenter + swayOffset + baseRotation * new Vector3(manualPlanarOffset.x, manualPlanarOffset.y, 0f);
         smoothedPosition = Vector3.SmoothDamp(smoothedPosition, targetPosition, ref positionVelocity, Mathf.Max(0.01f, positionSmoothTime));
 
-        Quaternion targetRotation = baseRotation;
+        Quaternion targetRotation = baseRotation * Quaternion.Euler(0f, 0f, manualRoll);
         Quaternion smoothedRotation = Quaternion.Slerp(GetCurrentRotation(), targetRotation, Time.deltaTime * rotationSmoothSpeed);
 
         if (cinematicOffsetBlend > 0.001f)
@@ -292,6 +311,55 @@ public class CorridorFlyCamera : MonoBehaviour
     {
         basePosition = GetCurrentPosition();
         baseRotation = GetCurrentRotation();
+    }
+
+    private void UpdateManualInput()
+    {
+        if (!enableManualInput)
+        {
+            manualPlanarVelocity = Vector2.Lerp(manualPlanarVelocity, Vector2.zero, 1f - Mathf.Exp(-moveDamping * Time.deltaTime));
+            manualRollVelocity = Mathf.Lerp(manualRollVelocity, 0f, 1f - Mathf.Exp(-rollDamping * Time.deltaTime));
+        }
+        else
+        {
+            Vector2 moveInput = new Vector2(
+                GetAxis(KeyCode.LeftArrow, KeyCode.RightArrow),
+                GetAxis(KeyCode.DownArrow, KeyCode.UpArrow));
+            float rollInput = GetAxis(KeyCode.PageDown, KeyCode.PageUp);
+
+            Vector2 targetMoveVelocity = Vector2.ClampMagnitude(moveInput, 1f) * Mathf.Max(0f, inputSensitivity) * Mathf.Max(0f, maxMoveSpeed);
+            manualPlanarVelocity = Vector2.MoveTowards(manualPlanarVelocity, targetMoveVelocity, Mathf.Max(0f, moveAcceleration) * Time.deltaTime);
+            if (moveInput.sqrMagnitude < 0.001f)
+            {
+                manualPlanarVelocity = Vector2.Lerp(manualPlanarVelocity, Vector2.zero, 1f - Mathf.Exp(-moveDamping * Time.deltaTime));
+            }
+
+            float targetRollVelocity = Mathf.Clamp(rollInput, -1f, 1f) * Mathf.Max(0f, inputSensitivity) * Mathf.Max(0f, maxRollSpeed);
+            manualRollVelocity = Mathf.MoveTowards(manualRollVelocity, targetRollVelocity, Mathf.Max(0f, rollAcceleration) * Time.deltaTime);
+            if (Mathf.Abs(rollInput) < 0.001f)
+            {
+                manualRollVelocity = Mathf.Lerp(manualRollVelocity, 0f, 1f - Mathf.Exp(-rollDamping * Time.deltaTime));
+            }
+        }
+
+        manualPlanarOffset += manualPlanarVelocity * Time.deltaTime;
+        manualRoll += manualRollVelocity * Time.deltaTime;
+
+        if (clampToCorridor)
+        {
+            float maxX = Mathf.Max(0.1f, corridorHalfExtents.x - corridorPadding);
+            float maxY = Mathf.Max(0.1f, corridorHalfExtents.y - corridorPadding);
+            manualPlanarOffset.x = Mathf.Clamp(manualPlanarOffset.x, -maxX, maxX);
+            manualPlanarOffset.y = Mathf.Clamp(manualPlanarOffset.y, -maxY, maxY);
+        }
+    }
+
+    private static float GetAxis(KeyCode negative, KeyCode positive)
+    {
+        float value = 0f;
+        if (Input.GetKey(negative)) value -= 1f;
+        if (Input.GetKey(positive)) value += 1f;
+        return value;
     }
 
     private Vector3 GetCurrentPosition()

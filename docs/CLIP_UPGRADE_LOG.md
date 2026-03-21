@@ -239,3 +239,154 @@ This log tracks the tunnel clip upgrade in production steps. It is intended to m
   - If the scene has no active `Camera.main`, orb rebuild still intentionally does nothing.
 - Next logical step:
   - Resume tuning from a clean scene state.
+
+## STEP 11
+- Step ID: `STEP 11`
+- Name: `Manual Camera Input With Inertia`
+- Status: `DONE`
+- What was done:
+  - Added inertial keyboard steering to the fly camera.
+  - Arrow keys now drive lateral and vertical offset with acceleration, damping and soft braking.
+  - `Page Up` / `Page Down` now control roll with separate acceleration and damping, while forward flight remains automatic.
+- Files changed:
+  - `Assets/Scripts/Core/CorridorFlyCamera.cs`
+  - `Assets/Scripts/Editor/ClipSceneAutoSetup.cs`
+  - `Assets/Scripts/Editor/ClipSceneTuningWindow.cs`
+- Manual Unity actions:
+  - Run `Tools > Clip Scene > Apply Playable Setup`.
+  - In `Clip Scene Tuning > Camera`, tune `Move Accel`, `Move Damping`, `Max Move Speed`, `Roll Accel`, `Roll Damping`, `Max Roll Speed`.
+- Risks / limitations:
+  - Input is intentionally corridor-clamped; it is tuned for a controllable music-video flight, not free-fly exploration.
+- Next logical step:
+  - `STEP 12`
+
+## STEP 12
+- Step ID: `STEP 12`
+- Name: `Timed Caption Presentation`
+- Status: `DONE`
+- What was done:
+  - Added caption start/end timing plus fade in/out to the lower-right title treatment.
+  - Caption alpha is now driven by clip time instead of staying on screen for the full shot.
+- Files changed:
+  - `Assets/Scripts/Core/ClipCinematicDirector.cs`
+  - `Assets/Scripts/Editor/ClipSceneAutoSetup.cs`
+  - `Assets/Scripts/Editor/ClipSceneTuningWindow.cs`
+- Manual Unity actions:
+  - In `Clip Scene Tuning > Director`, tune `Text Show Start`, `Text Show End`, `Fade In`, `Fade Out`.
+- Risks / limitations:
+  - The caption is still IMGUI-based to stay lightweight and avoid adding a separate canvas system.
+- Next logical step:
+  - `STEP 13`
+
+## STEP 13
+- Step ID: `STEP 13`
+- Name: `Arcade Orb Bounce`
+- Status: `DONE`
+- What was done:
+  - Reworked orb corridor interaction from simple clamping to kinetic reflection against walls, ceiling and floor.
+  - Added bounce intensity and bounce randomness controls so orb motion reads more like controlled Arkanoid-style ricochet than random drift.
+- Files changed:
+  - `Assets/Scripts/Core/OrbFieldController.cs`
+  - `Assets/Scripts/Editor/ClipSceneAutoSetup.cs`
+  - `Assets/Scripts/Editor/ClipSceneTuningWindow.cs`
+- Manual Unity actions:
+  - In `Clip Scene Tuning > Orb Field`, tune `Bounce Intensity` and `Bounce Random`.
+- Risks / limitations:
+  - Bounce is kinematic and corridor-relative, not full rigidbody physics.
+- Next logical step:
+  - `STEP 14`
+
+## STEP 14
+- Step ID: `STEP 14`
+- Name: `Fog And Atmosphere Pulse`
+- Status: `DONE`
+- What was done:
+  - Extended fog so it reacts more visibly to energy, peaks and beats.
+  - Added pulse amount control to the tunnel atmosphere instead of leaving fog as a static depth pass.
+- Files changed:
+  - `Assets/Scripts/Core/InfiniteTunnelController.cs`
+  - `Assets/Scripts/Editor/ClipSceneAutoSetup.cs`
+  - `Assets/Scripts/Editor/ClipSceneTuningWindow.cs`
+- Manual Unity actions:
+  - In `Clip Scene Tuning > Wall Strips`, tune `Fog Density`, `Fog Start`, `Fog End`, `Fog Pulse Amount`, `Fog Pulse Speed`.
+- Risks / limitations:
+  - This is still a stylized global fog pulse, not localized volumetric lighting.
+- Next logical step:
+  - `STEP 15`
+
+## STEP 15
+- Step ID: `STEP 15`
+- Name: `Laser Cuts Orb`
+- Status: `DONE`
+- What was done:
+  - Added lightweight orb fracture targets so lasers can cut an orb on raycast hit.
+  - The main orb is recycled and replaced with glowing falling fragments to create a readable split effect without runtime mesh slicing.
+- Files changed:
+  - `Assets/Scripts/Core/LaserBeamReactive.cs`
+  - `Assets/Scripts/Core/OrbFieldController.cs`
+  - `Assets/Scripts/Core/OrbReactiveTarget.cs`
+  - `Assets/Scripts/Core/OrbFragmentController.cs`
+  - `Assembly-CSharp.csproj`
+- Manual Unity actions:
+  - In `Clip Scene Tuning > Orb Field`, toggle `Fracture Enabled` and tune `Fragment Fall Speed`, `Fragment Lifetime`, `Fragment Impulse`.
+- Risks / limitations:
+  - Fracture is an intentional visual fake built from primitive fragments, not physically accurate slicing.
+- Next logical step:
+  - `STEP 16`
+
+## STEP 16
+- Step ID: `STEP 16`
+- Name: `Steam Vents`
+- Status: `DONE`
+- What was done:
+  - Added procedural floor steam vents with reactive particle behavior inspired by industrial sci-fi corridors.
+  - Steam intensity now responds to track energy, peaks and beats.
+- Files changed:
+  - `Assets/Scripts/Core/InfiniteTunnelController.cs`
+  - `Assets/Scripts/Core/SteamVentReactive.cs`
+  - `Assets/Scripts/Editor/ClipSceneAutoSetup.cs`
+  - `Assets/Scripts/Editor/ClipSceneTuningWindow.cs`
+- Manual Unity actions:
+  - In `Clip Scene Tuning > Wall Strips`, tune `Steam Vents`, `Steam Amount`, `Steam Density`, `Steam Peak Boost`.
+- Risks / limitations:
+  - Steam is particle-based and local; it is designed to add mood without turning the tunnel into uniform fog.
+- Next logical step:
+  - `STEP 17`
+
+## STEP 17
+- Step ID: `STEP 17`
+- Name: `Smoothing Pass For New Systems`
+- Status: `DONE`
+- What was done:
+  - Added damping to manual camera movement and roll.
+  - Added fade-based caption timing, controlled orb bounce, fragment decay and reactive steam smoothing to keep the scene readable.
+- Files changed:
+  - `Assets/Scripts/Core/CorridorFlyCamera.cs`
+  - `Assets/Scripts/Core/ClipCinematicDirector.cs`
+  - `Assets/Scripts/Core/OrbFieldController.cs`
+  - `Assets/Scripts/Core/OrbFragmentController.cs`
+  - `Assets/Scripts/Core/SteamVentReactive.cs`
+- Manual Unity actions:
+  - Start from `Preset Level 5` and then only push `Move Accel`, `Bounce Intensity`, `Fog Pulse Amount` as needed.
+- Risks / limitations:
+  - Extremely aggressive parameter combinations can still become visually busy, especially if orb count and laser density are both maxed out.
+- Next logical step:
+  - `STEP 18`
+
+## STEP 18
+- Step ID: `STEP 18`
+- Name: `Tools Expansion`
+- Status: `DONE`
+- What was done:
+  - Expanded `Clip Scene Tuning` with controls for manual camera inertia, caption timing, orb bounce/fracture and fog/steam pulse.
+  - Updated auto setup defaults so the new controls are usable immediately after applying the playable scene setup.
+- Files changed:
+  - `Assets/Scripts/Editor/ClipSceneTuningWindow.cs`
+  - `Assets/Scripts/Editor/ClipSceneAutoSetup.cs`
+  - `Assembly-CSharp.csproj`
+- Manual Unity actions:
+  - Reopen `Tools > Clip Scene Tuning` if it was already open during recompilation.
+- Risks / limitations:
+  - The tuning panel is still intentionally compact; it exposes the most important controls, not every internal variable.
+- Next logical step:
+  - Scene-specific polish and manual composition in Unity.

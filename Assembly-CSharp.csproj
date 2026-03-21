@@ -67,16 +67,19 @@
     <Compile Include="Assets\Scripts\Core\SpeakerMembraneReactive.cs" />
     <Compile Include="Assets\Scripts\Core\LaserBeamReactive.cs" />
     <Compile Include="Assets\Scripts\Core\MusicPlayerController.cs" />
+    <Compile Include="Assets\Scripts\Core\OrbFragmentController.cs" />
     <Compile Include="Assets\Scripts\Core\SlidingDoorController.cs" />
     <Compile Include="Assets\Scripts\Core\EmissionReactive.cs" />
     <Compile Include="Assets\Scripts\Core\ClipPostProcessController.cs" />
     <Compile Include="Assets\Scripts\Core\AudioReactiveController.cs" />
     <Compile Include="Assets\Scripts\Core\ClipCinematicDirector.cs" />
+    <Compile Include="Assets\Scripts\Core\OrbReactiveTarget.cs" />
     <Compile Include="Assets\Scripts\Core\BeatPulse.cs" />
     <Compile Include="Assets\Scripts\Core\LightReactive.cs" />
     <Compile Include="Assets\Scripts\Core\BeatManager.cs" />
     <Compile Include="Assets\Scripts\Core\SpeakerVisualBuilder.cs" />
     <Compile Include="Assets\Scripts\Core\CorridorFlyCamera.cs" />
+    <Compile Include="Assets\Scripts\Core\SteamVentReactive.cs" />
     <Compile Include="Assets\Scripts\Core\OrbFieldController.cs" />
   </ItemGroup>
   <ItemGroup>

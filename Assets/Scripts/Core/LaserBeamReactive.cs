@@ -79,6 +79,7 @@ public class LaserBeamReactive : MonoBehaviour
     private Material scorchMaterial;
     private Vector3 lastScorchPosition;
     private bool hadScorchLastFrame;
+    private float orbCutCooldown;
 
     private sealed class ScorchMark
     {
@@ -140,6 +141,7 @@ public class LaserBeamReactive : MonoBehaviour
 
         smoothedEnergy = Mathf.Lerp(smoothedEnergy, currentEnergy, Time.deltaTime * energySmoothSpeed);
         peakValue = Mathf.Lerp(peakValue, 0f, Time.deltaTime * peakDecay);
+        orbCutCooldown = Mathf.Max(0f, orbCutCooldown - Time.deltaTime);
 
         float sweepTime = Time.time + sweepPhaseOffset;
         float yaw = Mathf.Sin(sweepTime * sweepFrequencies.x * Mathf.PI * 2f) * sweepAngles.x * (1f + smoothedEnergy * sweepEnergyBoost);
@@ -164,6 +166,7 @@ public class LaserBeamReactive : MonoBehaviour
             end = hit.point;
             hitNormal = hit.normal;
             hasHit = true;
+            TryCutOrb(hit);
         }
 
         float flicker = 1f + Mathf.Sin(Time.time * 31f + sweepPhaseOffset * 2.8f) * flickerAmount;
@@ -183,6 +186,23 @@ public class LaserBeamReactive : MonoBehaviour
         UpdateScannerLight(coreColor);
         UpdateImpact(hasHit, end, hitNormal);
         UpdateScorchMarks();
+    }
+
+    private void TryCutOrb(RaycastHit hit)
+    {
+        if (orbCutCooldown > 0f)
+        {
+            return;
+        }
+
+        OrbReactiveTarget orb = hit.collider != null ? hit.collider.GetComponent<OrbReactiveTarget>() : null;
+        if (orb == null)
+        {
+            return;
+        }
+
+        orb.TryCut(hit.point, hit.normal, baseColor);
+        orbCutCooldown = 0.06f;
     }
 
     private void UpdateBeamRenderer(LineRenderer line, Vector3 start, Vector3 end, float startWidth, float endWidth, Color startColor, Color endColor)

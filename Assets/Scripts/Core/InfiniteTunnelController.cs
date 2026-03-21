@@ -21,6 +21,7 @@ public class InfiniteTunnelController : MonoBehaviour
         public LaserBeamReactive[] lasers;
         public EmissionReactive[] emissives;
         public LightReactive[] lights;
+        public SteamVentReactive[] steamVents;
     }
 
     [Header("References")]
@@ -91,12 +92,21 @@ public class InfiniteTunnelController : MonoBehaviour
     public float fogPulseDistance = 3f;
     public float fogPulseSpeed = 0.22f;
     public float fogEnergyCompression = 5f;
+    public float fogPulseAmount = 0.45f;
     public float hazeCardAlpha = 0.08f;
     public bool darkenSceneLighting = true;
     public Color ambientLightColor = new Color(0.012f, 0.016f, 0.025f, 1f);
     public float ambientIntensity = 0.16f;
     public float reflectionIntensity = 0.05f;
     public float maxDirectionalIntensity = 0.03f;
+
+    [Header("Steam")]
+    public int steamVentsPerSegment = 2;
+    public float steamBaseRate = 8f;
+    public float steamEnergyBoost = 16f;
+    public float steamPeakBoost = 10f;
+    public float steamStartSize = 0.4f;
+    public float steamLifetime = 1.8f;
 
     private readonly Queue<SegmentData> activeSegments = new Queue<SegmentData>();
     private readonly List<Material> runtimeMaterials = new List<Material>();
@@ -107,6 +117,8 @@ public class InfiniteTunnelController : MonoBehaviour
     private float currentOffset;
     private float previousOffset;
     private float currentEnergy;
+    private float peakFogPulse;
+    private float beatFogPulse;
 
     private Material structureMaterial;
     private Material panelMaterial;
@@ -168,6 +180,8 @@ public class InfiniteTunnelController : MonoBehaviour
         {
             PropagatePeak(segment);
         }
+
+        peakFogPulse = Mathf.Max(peakFogPulse, 1f);
     }
 
     public void OnBeat()
@@ -176,6 +190,8 @@ public class InfiniteTunnelController : MonoBehaviour
         {
             PropagateBeat(segment);
         }
+
+        beatFogPulse = Mathf.Max(beatFogPulse, 1f);
     }
 
     public void ApplyPreset(Preset preset)
@@ -216,6 +232,8 @@ public class InfiniteTunnelController : MonoBehaviour
                 fogColor = new Color(0.018f, 0.024f, 0.036f, 1f);
                 fogStartDistance = 14f;
                 fogEndDistance = 52f;
+                fogPulseAmount = 0.2f;
+                steamVentsPerSegment = 1;
                 break;
 
             case Preset.Gentle:
@@ -252,6 +270,8 @@ public class InfiniteTunnelController : MonoBehaviour
                 fogColor = new Color(0.017f, 0.025f, 0.042f, 1f);
                 fogStartDistance = 11f;
                 fogEndDistance = 46f;
+                fogPulseAmount = 0.28f;
+                steamVentsPerSegment = 1;
                 break;
 
             case Preset.Balanced:
@@ -288,6 +308,8 @@ public class InfiniteTunnelController : MonoBehaviour
                 fogColor = new Color(0.015f, 0.025f, 0.045f, 1f);
                 fogStartDistance = 8f;
                 fogEndDistance = 40f;
+                fogPulseAmount = 0.45f;
+                steamVentsPerSegment = 2;
                 break;
 
             case Preset.Punchy:
@@ -324,6 +346,8 @@ public class InfiniteTunnelController : MonoBehaviour
                 fogColor = new Color(0.013f, 0.023f, 0.044f, 1f);
                 fogStartDistance = 7f;
                 fogEndDistance = 36f;
+                fogPulseAmount = 0.58f;
+                steamVentsPerSegment = 3;
                 break;
 
             case Preset.Maximum:
@@ -360,6 +384,8 @@ public class InfiniteTunnelController : MonoBehaviour
                 fogColor = new Color(0.012f, 0.022f, 0.042f, 1f);
                 fogStartDistance = 6f;
                 fogEndDistance = 32f;
+                fogPulseAmount = 0.72f;
+                steamVentsPerSegment = 4;
                 break;
         }
     }
@@ -371,6 +397,8 @@ public class InfiniteTunnelController : MonoBehaviour
             return;
         }
 
+        peakFogPulse = Mathf.Lerp(peakFogPulse, 0f, Time.deltaTime * 3.6f);
+        beatFogPulse = Mathf.Lerp(beatFogPulse, 0f, Time.deltaTime * 5.4f);
         ApplyAnimatedFog();
 
         while (cameraTransform.position.z + segmentLength * visibleSegmentCount > nextSegmentCenterZ)
@@ -444,7 +472,8 @@ public class InfiniteTunnelController : MonoBehaviour
             endZ = nextSegmentCenterZ + segmentLength * 0.5f + seamOverlap,
             lasers = segmentRoot.GetComponentsInChildren<LaserBeamReactive>(true),
             emissives = segmentRoot.GetComponentsInChildren<EmissionReactive>(true),
-            lights = segmentRoot.GetComponentsInChildren<LightReactive>(true)
+            lights = segmentRoot.GetComponentsInChildren<LightReactive>(true),
+            steamVents = segmentRoot.GetComponentsInChildren<SteamVentReactive>(true)
         };
 
         PropagateEnergy(data, currentEnergy);
@@ -508,6 +537,7 @@ public class InfiniteTunnelController : MonoBehaviour
         CreateReactiveStrips(segmentRoot, halfWidth, halfHeight, segmentSpan, segmentIndex);
         CreateWallLights(segmentRoot, halfWidth, halfHeight, segmentIndex);
         CreateHazeCards(segmentRoot, halfWidth, halfHeight, segmentSpan, segmentIndex);
+        CreateSteamVents(segmentRoot, halfWidth, halfHeight, segmentIndex);
 
         if (createLasers && laserEveryNthSegment > 0 && segmentIndex % laserEveryNthSegment == 1)
         {
@@ -717,6 +747,92 @@ public class InfiniteTunnelController : MonoBehaviour
         }
     }
 
+    private void CreateSteamVents(Transform segmentRoot, float halfWidth, float halfHeight, int segmentIndex)
+    {
+        if (steamVentsPerSegment <= 0)
+        {
+            return;
+        }
+
+        for (int i = 0; i < steamVentsPerSegment; i++)
+        {
+            float z = Mathf.Lerp(-segmentLength * 0.28f, segmentLength * 0.28f, steamVentsPerSegment == 1 ? 0.5f : i / (float)(steamVentsPerSegment - 1));
+            float x = Mathf.Lerp(-halfWidth * 0.42f, halfWidth * 0.42f, Mathf.Repeat(segmentIndex * 0.31f + i * 0.5f, 1f));
+            GameObject vent = CreateBox(segmentRoot, $"SteamVent_{i}", new Vector3(x, -halfHeight + 0.06f, z), new Vector3(0.42f, 0.08f, 0.52f), braceMaterial);
+            CreateBox(vent.transform, $"SteamVentRim_{i}", new Vector3(0f, 0.03f, 0f), new Vector3(0.28f, 0.02f, 0.38f), trimMaterial);
+
+            GameObject steamObject = new GameObject($"SteamEmitter_{i}");
+            steamObject.transform.SetParent(vent.transform, false);
+            steamObject.transform.localPosition = new Vector3(0f, 0.04f, 0f);
+            ParticleSystem steam = steamObject.AddComponent<ParticleSystem>();
+            ConfigureSteamParticles(steam);
+
+            SteamVentReactive reactive = steamObject.AddComponent<SteamVentReactive>();
+            reactive.targetParticleSystem = steam;
+            reactive.baseRate = steamBaseRate;
+            reactive.energyBoost = steamEnergyBoost;
+            reactive.peakBoost = steamPeakBoost;
+            reactive.beatBoost = steamPeakBoost * 0.45f;
+            reactive.baseLifetime = steamLifetime;
+            reactive.baseStartSize = steamStartSize;
+        }
+    }
+
+    private void ConfigureSteamParticles(ParticleSystem steam)
+    {
+        var main = steam.main;
+        main.loop = true;
+        main.playOnAwake = true;
+        main.duration = 2f;
+        main.startLifetime = new ParticleSystem.MinMaxCurve(steamLifetime * 0.7f, steamLifetime * 1.15f);
+        main.startSpeed = new ParticleSystem.MinMaxCurve(0.35f, 0.9f);
+        main.startSize = new ParticleSystem.MinMaxCurve(steamStartSize * 0.7f, steamStartSize * 1.2f);
+        main.startColor = new ParticleSystem.MinMaxGradient(new Color(0.78f, 0.9f, 1f, 0.12f), new Color(0.46f, 0.68f, 0.84f, 0.04f));
+        main.simulationSpace = ParticleSystemSimulationSpace.World;
+        main.maxParticles = 56;
+
+        var emission = steam.emission;
+        emission.enabled = true;
+        emission.rateOverTime = steamBaseRate;
+
+        var shape = steam.shape;
+        shape.enabled = true;
+        shape.shapeType = ParticleSystemShapeType.Cone;
+        shape.angle = 14f;
+        shape.radius = 0.08f;
+
+        var velocity = steam.velocityOverLifetime;
+        velocity.enabled = true;
+        velocity.space = ParticleSystemSimulationSpace.Local;
+        velocity.x = new ParticleSystem.MinMaxCurve(-0.08f, 0.08f);
+        velocity.z = new ParticleSystem.MinMaxCurve(-0.06f, 0.06f);
+
+        var sizeOverLifetime = steam.sizeOverLifetime;
+        sizeOverLifetime.enabled = true;
+        AnimationCurve sizeCurve = new AnimationCurve(
+            new Keyframe(0f, 0.35f),
+            new Keyframe(0.4f, 0.75f),
+            new Keyframe(1f, 1.25f));
+        sizeOverLifetime.size = new ParticleSystem.MinMaxCurve(1f, sizeCurve);
+
+        var colorOverLifetime = steam.colorOverLifetime;
+        colorOverLifetime.enabled = true;
+        Gradient gradient = new Gradient();
+        gradient.SetKeys(
+            new[]
+            {
+                new GradientColorKey(new Color(0.82f, 0.92f, 1f), 0f),
+                new GradientColorKey(new Color(0.55f, 0.72f, 0.86f), 1f)
+            },
+            new[]
+            {
+                new GradientAlphaKey(0.08f, 0f),
+                new GradientAlphaKey(0.18f, 0.2f),
+                new GradientAlphaKey(0f, 1f)
+            });
+        colorOverLifetime.color = new ParticleSystem.MinMaxGradient(gradient);
+    }
+
     private void CreateDoorFrame(Transform parent, string prefix, float z, float halfWidth, float halfHeight)
     {
         CreateBox(parent, $"{prefix}_Top", new Vector3(0f, halfHeight - 0.18f, z), new Vector3(tunnelWidth * 0.84f, frameThickness, frameThickness), braceMaterial);
@@ -914,10 +1030,12 @@ public class InfiniteTunnelController : MonoBehaviour
             return;
         }
 
-        float pulse = Mathf.Sin(Time.time * fogPulseSpeed * Mathf.PI * 2f) * fogPulseDistance;
-        RenderSettings.fogColor = Color.Lerp(fogColor * 0.9f, fogColor * 1.06f, currentEnergy * 0.35f + 0.15f);
-        RenderSettings.fogStartDistance = Mathf.Max(0f, fogStartDistance + pulse * 0.35f);
-        RenderSettings.fogEndDistance = Mathf.Max(RenderSettings.fogStartDistance + 1f, fogEndDistance + pulse - currentEnergy * fogEnergyCompression);
+        float pulseWave = Mathf.Sin(Time.time * fogPulseSpeed * Mathf.PI * 2f);
+        float pulse = pulseWave * fogPulseDistance;
+        float reactivePulse = currentEnergy * fogPulseAmount + peakFogPulse * 0.42f + beatFogPulse * 0.24f;
+        RenderSettings.fogColor = Color.Lerp(fogColor * 0.84f, fogColor * 1.16f, Mathf.Clamp01(reactivePulse + 0.12f));
+        RenderSettings.fogStartDistance = Mathf.Max(0f, fogStartDistance + pulse * 0.35f - peakFogPulse * 0.35f);
+        RenderSettings.fogEndDistance = Mathf.Max(RenderSettings.fogStartDistance + 1f, fogEndDistance + pulse - currentEnergy * fogEnergyCompression - reactivePulse * 2.2f);
         RenderSettings.fogDensity = fogDensity;
     }
 
@@ -957,6 +1075,17 @@ public class InfiniteTunnelController : MonoBehaviour
                 if (segment.lights[i] != null)
                 {
                     segment.lights[i].OnEnergy(energy);
+                }
+            }
+        }
+
+        if (segment.steamVents != null)
+        {
+            for (int i = 0; i < segment.steamVents.Length; i++)
+            {
+                if (segment.steamVents[i] != null)
+                {
+                    segment.steamVents[i].OnEnergy(energy);
                 }
             }
         }
@@ -1001,6 +1130,17 @@ public class InfiniteTunnelController : MonoBehaviour
                 }
             }
         }
+
+        if (segment.steamVents != null)
+        {
+            for (int i = 0; i < segment.steamVents.Length; i++)
+            {
+                if (segment.steamVents[i] != null)
+                {
+                    segment.steamVents[i].OnPeak();
+                }
+            }
+        }
     }
 
     private void PropagateBeat(SegmentData segment)
@@ -1028,6 +1168,17 @@ public class InfiniteTunnelController : MonoBehaviour
                 if (segment.lights[i] != null)
                 {
                     segment.lights[i].OnBeat();
+                }
+            }
+        }
+
+        if (segment.steamVents != null)
+        {
+            for (int i = 0; i < segment.steamVents.Length; i++)
+            {
+                if (segment.steamVents[i] != null)
+                {
+                    segment.steamVents[i].OnBeat();
                 }
             }
         }

@@ -17,6 +17,10 @@ public class ClipCinematicDirector : MonoBehaviour
     public Vector2 captionMargin = new Vector2(122f, 38f);
     public float captionTitleSize = 28f;
     public float captionAuthorSize = 18f;
+    public float captionShowStartTime = 0.4f;
+    public float captionShowEndTime = 14f;
+    public float captionFadeInTime = 0.8f;
+    public float captionFadeOutTime = 1.2f;
     public Color captionTitleColor = new Color(0.82f, 0.94f, 1f, 1f);
     public Color captionAuthorColor = new Color(0.5f, 0.86f, 1f, 0.9f);
     public Color captionGlowColor = new Color(0.15f, 0.7f, 1f, 0.45f);
@@ -100,6 +104,13 @@ public class ClipCinematicDirector : MonoBehaviour
         }
 
         EnsureStyles();
+        float alpha = EvaluateCaptionAlpha();
+        if (alpha <= 0.001f)
+        {
+            return;
+        }
+
+        ApplyStyleColors(alpha);
         string title = string.IsNullOrWhiteSpace(trackTitle) ? "Untitled Track" : trackTitle;
         string author = string.IsNullOrWhiteSpace(composerAuthor) ? string.Empty : composerAuthor;
 
@@ -202,7 +213,6 @@ public class ClipCinematicDirector : MonoBehaviour
             glowTitleStyle.fontSize = Mathf.RoundToInt(captionTitleSize);
             glowTitleStyle.normal.textColor = captionGlowColor;
             glowAuthorStyle.fontSize = Mathf.RoundToInt(captionAuthorSize);
-            glowAuthorStyle.normal.textColor = captionGlowColor * 0.82f;
         }
     }
 
@@ -218,6 +228,44 @@ public class ClipCinematicDirector : MonoBehaviour
         style.clipping = TextClipping.Overflow;
         style.wordWrap = false;
         return style;
+    }
+
+    private float EvaluateCaptionAlpha()
+    {
+        float time = audioSource != null ? audioSource.time : Time.timeSinceLevelLoad;
+        float endTime = captionShowEndTime > captionShowStartTime ? captionShowEndTime : float.MaxValue;
+        if (time < captionShowStartTime || time > endTime)
+        {
+            return 0f;
+        }
+
+        float fadeIn = captionFadeInTime <= 0.001f ? 1f : Mathf.Clamp01((time - captionShowStartTime) / captionFadeInTime);
+        float fadeOut = 1f;
+        if (captionShowEndTime > captionShowStartTime && captionFadeOutTime > 0.001f)
+        {
+            fadeOut = Mathf.Clamp01((captionShowEndTime - time) / captionFadeOutTime);
+        }
+
+        return Mathf.Clamp01(fadeIn * fadeOut);
+    }
+
+    private void ApplyStyleColors(float alpha)
+    {
+        SetStyleColor(titleStyle, captionTitleColor, alpha);
+        SetStyleColor(authorStyle, captionAuthorColor, alpha);
+        SetStyleColor(glowTitleStyle, captionGlowColor, alpha);
+        SetStyleColor(glowAuthorStyle, captionGlowColor * 0.82f, alpha);
+    }
+
+    private static void SetStyleColor(GUIStyle style, Color color, float alpha)
+    {
+        if (style == null)
+        {
+            return;
+        }
+
+        color.a *= alpha;
+        style.normal.textColor = color;
     }
 
     private void DrawGlowLabel(Rect rect, string text, GUIStyle glowStyle, GUIStyle mainStyle)

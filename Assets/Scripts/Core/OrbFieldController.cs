@@ -9,10 +9,13 @@ public class OrbFieldController : MonoBehaviour
         public Renderer renderer;
         public Material material;
         public Light light;
+        public Collider collider;
+        public OrbReactiveTarget reactiveTarget;
         public Vector3 velocity;
         public float baseRadius;
         public float noiseOffset;
         public Color color;
+        public float fractureCooldown;
     }
 
     [Header("References")]
@@ -31,6 +34,8 @@ public class OrbFieldController : MonoBehaviour
     public float verticalDrift = 0.9f;
     public float directionBias = 0.5f;
     public float motionSmoothing = 2.5f;
+    public float bounceIntensity = 1f;
+    public float bounceRandomness = 0.25f;
 
     [Header("Look")]
     public Gradient colorPalette;
@@ -47,6 +52,13 @@ public class OrbFieldController : MonoBehaviour
     public bool clampToCorridor = true;
     public Vector2 corridorHalfExtents = new Vector2(3.6f, 2f);
     public float corridorPadding = 0.25f;
+
+    [Header("Fracture")]
+    public bool fractureEnabled = true;
+    public float fragmentFallSpeed = 2.6f;
+    public float fragmentLifetime = 1.8f;
+    public float fragmentImpulse = 1.5f;
+    public float fragmentSpread = 0.45f;
 
     private readonly List<OrbRuntime> orbs = new List<OrbRuntime>();
     private float currentEnergy;
@@ -154,12 +166,6 @@ public class OrbFieldController : MonoBehaviour
             orbObject.name = $"Orb_{i:000}";
             orbObject.transform.SetParent(transform, false);
 
-            Collider collider = orbObject.GetComponent<Collider>();
-            if (collider != null)
-            {
-                SafeDestroy(collider);
-            }
-
             Renderer renderer = orbObject.GetComponent<Renderer>();
             Material material = CreateOrbMaterial();
             renderer.sharedMaterial = material;
@@ -168,8 +174,18 @@ public class OrbFieldController : MonoBehaviour
             {
                 transform = orbObject.transform,
                 renderer = renderer,
-                material = material
+                material = material,
+                collider = orbObject.GetComponent<Collider>()
             };
+
+            if (orb.collider != null)
+            {
+                orb.collider.isTrigger = false;
+            }
+
+            OrbReactiveTarget reactiveTarget = orbObject.AddComponent<OrbReactiveTarget>();
+            reactiveTarget.Configure(this, i);
+            orb.reactiveTarget = reactiveTarget;
 
             if (enableLights && litOrbStride > 0 && i % litOrbStride == 0)
             {
@@ -193,6 +209,7 @@ public class OrbFieldController : MonoBehaviour
             Mathf.Sin(Time.time * 0.9f + orb.noiseOffset * 1.7f) * verticalDrift,
             0f);
 
+        orb.fractureCooldown = Mathf.Max(0f, orb.fractureCooldown - Time.deltaTime);
         orb.transform.position += (orb.velocity + noise * 0.06f) * Time.deltaTime;
 
         if (clampToCorridor)
@@ -200,8 +217,22 @@ public class OrbFieldController : MonoBehaviour
             Vector3 relativeToCamera = orb.transform.position - followTarget.position;
             float maxX = Mathf.Max(0.2f, corridorHalfExtents.x - corridorPadding - orb.baseRadius * 0.5f);
             float maxY = Mathf.Max(0.2f, corridorHalfExtents.y - corridorPadding - orb.baseRadius * 0.5f);
-            relativeToCamera.x = Mathf.Clamp(relativeToCamera.x, -maxX, maxX);
-            relativeToCamera.y = Mathf.Clamp(relativeToCamera.y, -maxY, maxY);
+            if (relativeToCamera.x < -maxX || relativeToCamera.x > maxX)
+            {
+                relativeToCamera.x = Mathf.Clamp(relativeToCamera.x, -maxX, maxX);
+                float bounce = Mathf.Max(0.2f, Mathf.Abs(orb.velocity.x) * Mathf.Max(0.1f, bounceIntensity));
+                orb.velocity.x = -Mathf.Sign(orb.velocity.x == 0f ? relativeToCamera.x : orb.velocity.x) * bounce;
+                orb.velocity.y = Mathf.Clamp(orb.velocity.y + Random.Range(-bounceRandomness, bounceRandomness), -Mathf.Max(0.2f, verticalDrift), Mathf.Max(0.2f, verticalDrift));
+            }
+
+            if (relativeToCamera.y < -maxY || relativeToCamera.y > maxY)
+            {
+                relativeToCamera.y = Mathf.Clamp(relativeToCamera.y, -maxY, maxY);
+                float bounce = Mathf.Max(0.18f, Mathf.Abs(orb.velocity.y) * Mathf.Max(0.1f, bounceIntensity));
+                orb.velocity.y = -Mathf.Sign(orb.velocity.y == 0f ? relativeToCamera.y : orb.velocity.y) * bounce;
+                orb.velocity.x = Mathf.Clamp(orb.velocity.x + Random.Range(-bounceRandomness, bounceRandomness), -Mathf.Max(0.2f, lateralDrift), Mathf.Max(0.2f, lateralDrift));
+            }
+
             orb.transform.position = followTarget.position + relativeToCamera;
         }
 
@@ -248,12 +279,83 @@ public class OrbFieldController : MonoBehaviour
         orb.transform.localScale = Vector3.one * radius;
         orb.noiseOffset = Random.Range(0f, 100f);
         orb.color = colorPalette.Evaluate(Random.value);
+        orb.fractureCooldown = 0.2f;
+        if (orb.reactiveTarget != null)
+        {
+            orb.reactiveTarget.Configure(this, index);
+        }
 
         float forwardSpeed = Random.Range(speedRange.x, speedRange.y) * -Mathf.Sign(zOffset);
         float sideSpeed = Random.Range(-lateralDrift, lateralDrift);
         float upSpeed = Random.Range(-verticalDrift, verticalDrift) * 0.35f;
         Vector3 targetVelocity = new Vector3(sideSpeed, upSpeed, forwardSpeed);
         orb.velocity = initialSpawn ? targetVelocity : Vector3.Lerp(orb.velocity, targetVelocity, 1f / Mathf.Max(1f, motionSmoothing));
+    }
+
+    public void TryCutOrb(int index, Vector3 hitPoint, Vector3 hitNormal, Color cutColor)
+    {
+        if (!fractureEnabled || index < 0 || index >= orbs.Count)
+        {
+            return;
+        }
+
+        OrbRuntime orb = orbs[index];
+        if (orb == null || orb.transform == null || orb.fractureCooldown > 0f)
+        {
+            return;
+        }
+
+        SpawnFragments(orb, hitPoint, hitNormal, cutColor);
+        peakFlash = Mathf.Max(peakFlash, 0.7f);
+        RespawnOrb(orb, false, index);
+    }
+
+    private void SpawnFragments(OrbRuntime orb, Vector3 hitPoint, Vector3 hitNormal, Color cutColor)
+    {
+        Vector3 cutAxis = Vector3.Cross(hitNormal, Vector3.up);
+        if (cutAxis.sqrMagnitude < 0.001f)
+        {
+            cutAxis = Vector3.Cross(hitNormal, Vector3.right);
+        }
+
+        cutAxis.Normalize();
+        Vector3 baseScale = Vector3.one * orb.baseRadius;
+        for (int i = 0; i < 2; i++)
+        {
+            float side = i == 0 ? -1f : 1f;
+            GameObject fragment = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            fragment.name = $"OrbFragment_{i}";
+            fragment.transform.SetParent(transform, true);
+            fragment.transform.position = hitPoint + cutAxis * side * orb.baseRadius * 0.24f;
+            fragment.transform.localScale = new Vector3(baseScale.x * 0.62f, baseScale.y * 0.92f, baseScale.z * 0.92f);
+            Collider collider = fragment.GetComponent<Collider>();
+            if (collider != null)
+            {
+                SafeDestroy(collider);
+            }
+
+            Renderer renderer = fragment.GetComponent<Renderer>();
+            Material fragmentMaterial = CreateOrbMaterial();
+            Color fragmentColor = Color.Lerp(orb.color, cutColor, 0.25f);
+            if (fragmentMaterial.HasProperty("_BaseColor"))
+            {
+                fragmentMaterial.SetColor("_BaseColor", fragmentColor * 0.12f);
+            }
+            else if (fragmentMaterial.HasProperty("_Color"))
+            {
+                fragmentMaterial.SetColor("_Color", fragmentColor * 0.12f);
+            }
+
+            fragmentMaterial.SetColor("_EmissionColor", fragmentColor * (baseEmission + peakEmissionBoost * 0.9f));
+            renderer.sharedMaterial = fragmentMaterial;
+
+            OrbFragmentController fragmentController = fragment.AddComponent<OrbFragmentController>();
+            Vector3 launchVelocity =
+                cutAxis * side * (fragmentImpulse + Random.Range(0f, fragmentSpread)) +
+                Vector3.down * fragmentFallSpeed +
+                orb.velocity * 0.18f;
+            fragmentController.Initialize(fragmentMaterial, renderer, launchVelocity, fragmentLifetime, fragmentColor);
+        }
     }
 
     private void ResolveFollowTarget()

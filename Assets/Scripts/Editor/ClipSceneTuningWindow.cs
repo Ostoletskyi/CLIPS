@@ -120,6 +120,14 @@ public sealed class ClipSceneTuningWindow : EditorWindow
         flyCamera.positionSmoothTime = EditorGUILayout.Slider("Pos Smooth", flyCamera.positionSmoothTime, 0.03f, 0.45f);
         flyCamera.rotationSmoothSpeed = EditorGUILayout.Slider("Rot Smooth", flyCamera.rotationSmoothSpeed, 1f, 18f);
         flyCamera.sequenceSpeedSmooth = EditorGUILayout.Slider("Seq Smooth", flyCamera.sequenceSpeedSmooth, 0.5f, 12f);
+        flyCamera.enableManualInput = EditorGUILayout.Toggle("Manual Input", flyCamera.enableManualInput);
+        flyCamera.inputSensitivity = EditorGUILayout.Slider("Input Sensitivity", flyCamera.inputSensitivity, 0.1f, 3f);
+        flyCamera.moveAcceleration = EditorGUILayout.Slider("Move Accel", flyCamera.moveAcceleration, 0.5f, 24f);
+        flyCamera.moveDamping = EditorGUILayout.Slider("Move Damping", flyCamera.moveDamping, 0.5f, 18f);
+        flyCamera.maxMoveSpeed = EditorGUILayout.Slider("Max Move Speed", flyCamera.maxMoveSpeed, 0.1f, 12f);
+        flyCamera.rollAcceleration = EditorGUILayout.Slider("Roll Accel", flyCamera.rollAcceleration, 2f, 180f);
+        flyCamera.rollDamping = EditorGUILayout.Slider("Roll Damping", flyCamera.rollDamping, 0.5f, 20f);
+        flyCamera.maxRollSpeed = EditorGUILayout.Slider("Max Roll Speed", flyCamera.maxRollSpeed, 1f, 180f);
         flyCamera.corridorHalfExtents = EditorGUILayout.Vector2Field("Corridor Half Extents", flyCamera.corridorHalfExtents);
         flyCamera.corridorPadding = EditorGUILayout.Slider("Corridor Padding", flyCamera.corridorPadding, 0.1f, 0.8f);
         EditorUtility.SetDirty(flyCamera);
@@ -136,6 +144,12 @@ public sealed class ClipSceneTuningWindow : EditorWindow
         orbField.lightIntensity = EditorGUILayout.Slider("Orb Light", orbField.lightIntensity, 0f, 8f);
         orbField.spawnRadius = EditorGUILayout.Slider("Spawn Radius", orbField.spawnRadius, 4f, 36f);
         orbField.forwardSpread = EditorGUILayout.Slider("Depth Spread", orbField.forwardSpread, 12f, 120f);
+        orbField.bounceIntensity = EditorGUILayout.Slider("Bounce Intensity", orbField.bounceIntensity, 0.2f, 2.5f);
+        orbField.bounceRandomness = EditorGUILayout.Slider("Bounce Random", orbField.bounceRandomness, 0f, 1.5f);
+        orbField.fractureEnabled = EditorGUILayout.Toggle("Fracture Enabled", orbField.fractureEnabled);
+        orbField.fragmentFallSpeed = EditorGUILayout.Slider("Fragment Fall Speed", orbField.fragmentFallSpeed, 0.2f, 8f);
+        orbField.fragmentLifetime = EditorGUILayout.Slider("Fragment Lifetime", orbField.fragmentLifetime, 0.2f, 6f);
+        orbField.fragmentImpulse = EditorGUILayout.Slider("Fragment Impulse", orbField.fragmentImpulse, 0.1f, 6f);
         EditorUtility.SetDirty(orbField);
     }
 
@@ -155,6 +169,8 @@ public sealed class ClipSceneTuningWindow : EditorWindow
         tunnel.fogDensity = EditorGUILayout.Slider("Fog Density", tunnel.fogDensity, 0f, 0.06f);
         tunnel.fogStartDistance = EditorGUILayout.Slider("Fog Start", tunnel.fogStartDistance, 0f, 30f);
         tunnel.fogEndDistance = EditorGUILayout.Slider("Fog End", tunnel.fogEndDistance, 8f, 90f);
+        tunnel.fogPulseAmount = EditorGUILayout.Slider("Fog Pulse Amount", tunnel.fogPulseAmount, 0f, 1.5f);
+        tunnel.fogPulseSpeed = EditorGUILayout.Slider("Fog Pulse Speed", tunnel.fogPulseSpeed, 0f, 2f);
         tunnel.laserEveryNthSegment = EditorGUILayout.IntSlider("Laser Every N", tunnel.laserEveryNthSegment, 1, 10);
         tunnel.lasersPerSegment = EditorGUILayout.IntSlider("Lasers Per Segment", tunnel.lasersPerSegment, 1, 4);
         tunnel.laserCoreWidth = EditorGUILayout.Slider("Laser Core Width", tunnel.laserCoreWidth, 0.002f, 0.04f);
@@ -167,6 +183,10 @@ public sealed class ClipSceneTuningWindow : EditorWindow
         tunnel.pipeRunsPerSegment = EditorGUILayout.IntSlider("Pipe Runs", tunnel.pipeRunsPerSegment, 0, 5);
         tunnel.hazeCardsPerSegment = EditorGUILayout.IntSlider("Haze Cards", tunnel.hazeCardsPerSegment, 0, 6);
         tunnel.hazeCardAlpha = EditorGUILayout.Slider("Haze Alpha", tunnel.hazeCardAlpha, 0f, 0.25f);
+        tunnel.steamVentsPerSegment = EditorGUILayout.IntSlider("Steam Vents", tunnel.steamVentsPerSegment, 0, 6);
+        tunnel.steamBaseRate = EditorGUILayout.Slider("Steam Amount", tunnel.steamBaseRate, 0f, 40f);
+        tunnel.steamEnergyBoost = EditorGUILayout.Slider("Steam Density", tunnel.steamEnergyBoost, 0f, 40f);
+        tunnel.steamPeakBoost = EditorGUILayout.Slider("Steam Peak Boost", tunnel.steamPeakBoost, 0f, 30f);
         tunnel.maxLateralOffset = EditorGUILayout.Slider("Path Lateral", tunnel.maxLateralOffset, 0f, 2.2f);
         tunnel.maxYaw = EditorGUILayout.Slider("Path Yaw", tunnel.maxYaw, 0f, 5f);
         tunnel.pathCenterSafetyMargin = EditorGUILayout.Slider("Path Safety Margin", tunnel.pathCenterSafetyMargin, 2.2f, 4f);
@@ -198,6 +218,10 @@ public sealed class ClipSceneTuningWindow : EditorWindow
         director.captionTitleSize = EditorGUILayout.Slider("Caption Title Size", director.captionTitleSize, 18f, 40f);
         director.captionAuthorSize = EditorGUILayout.Slider("Caption Author Size", director.captionAuthorSize, 12f, 26f);
         director.captionMargin = EditorGUILayout.Vector2Field("Caption Margin", director.captionMargin);
+        director.captionShowStartTime = EditorGUILayout.Slider("Text Show Start", director.captionShowStartTime, 0f, 60f);
+        director.captionShowEndTime = EditorGUILayout.Slider("Text Show End", director.captionShowEndTime, 0f, 120f);
+        director.captionFadeInTime = EditorGUILayout.Slider("Fade In", director.captionFadeInTime, 0f, 8f);
+        director.captionFadeOutTime = EditorGUILayout.Slider("Fade Out", director.captionFadeOutTime, 0f, 8f);
         director.introDuration = EditorGUILayout.Slider("Intro Duration", director.introDuration, 1f, 10f);
         director.cinematicBlend = EditorGUILayout.Slider("Main Blend", director.cinematicBlend, 0f, 0.7f);
         director.lateralFrameDrift = EditorGUILayout.Slider("Frame Drift X", director.lateralFrameDrift, 0f, 1.2f);
@@ -265,6 +289,14 @@ public sealed class ClipSceneTuningWindow : EditorWindow
             flyCamera.sequenceSpeedSmooth = Mathf.Lerp(1.9f, 3f, t);
             flyCamera.energySpeedBoost = Mathf.Lerp(0.15f, 0.45f, t);
             flyCamera.peakSpeedBoost = Mathf.Lerp(0.2f, 0.6f, t);
+            flyCamera.enableManualInput = true;
+            flyCamera.inputSensitivity = Mathf.Lerp(0.85f, 1.2f, t);
+            flyCamera.moveAcceleration = Mathf.Lerp(5f, 14f, t);
+            flyCamera.moveDamping = Mathf.Lerp(4.5f, 9f, t);
+            flyCamera.maxMoveSpeed = Mathf.Lerp(1.8f, 4.2f, t);
+            flyCamera.rollAcceleration = Mathf.Lerp(26f, 70f, t);
+            flyCamera.rollDamping = Mathf.Lerp(4.6f, 9.5f, t);
+            flyCamera.maxRollSpeed = Mathf.Lerp(18f, 52f, t);
             flyCamera.swayAmplitude = Vector2.zero;
             flyCamera.swayFrequency = Vector2.Lerp(new Vector2(0.08f, 0.14f), new Vector2(0.11f, 0.19f), t);
             flyCamera.energySwayBoost = 0f;
@@ -288,9 +320,15 @@ public sealed class ClipSceneTuningWindow : EditorWindow
             orbField.lateralDrift = Mathf.Lerp(0.35f, 1.2f, t);
             orbField.verticalDrift = Mathf.Lerp(0.18f, 0.85f, t);
             orbField.motionSmoothing = Mathf.Lerp(1.8f, 3.4f, t);
+            orbField.bounceIntensity = Mathf.Lerp(0.75f, 1.25f, t);
+            orbField.bounceRandomness = Mathf.Lerp(0.08f, 0.32f, t);
             orbField.baseEmission = Mathf.Lerp(0.24f, 0.95f, t);
             orbField.energyEmissionBoost = Mathf.Lerp(0.55f, 1.45f, t);
             orbField.peakEmissionBoost = Mathf.Lerp(0.65f, 1.9f, t);
+            orbField.fractureEnabled = presetIndex >= 2;
+            orbField.fragmentFallSpeed = Mathf.Lerp(1.4f, 3.6f, t);
+            orbField.fragmentLifetime = Mathf.Lerp(0.8f, 2.2f, t);
+            orbField.fragmentImpulse = Mathf.Lerp(0.8f, 2.2f, t);
             orbField.litOrbStride = Mathf.RoundToInt(Mathf.Lerp(8f, 3f, t));
             orbField.shadowedLightStride = Mathf.RoundToInt(Mathf.Lerp(22f, 10f, t));
             orbField.lightRange = Mathf.Lerp(2.8f, 6.6f, t);
@@ -313,6 +351,8 @@ public sealed class ClipSceneTuningWindow : EditorWindow
             tunnel.fogDensity = Mathf.Lerp(0.012f, 0.03f, t);
             tunnel.fogStartDistance = Mathf.Lerp(13f, 5f, t);
             tunnel.fogEndDistance = Mathf.Lerp(48f, 28f, t);
+            tunnel.fogPulseAmount = Mathf.Lerp(0.18f, 0.9f, t);
+            tunnel.fogPulseSpeed = Mathf.Lerp(0.12f, 0.5f, t);
             tunnel.laserEveryNthSegment = Mathf.RoundToInt(Mathf.Lerp(6f, 1f, t));
             tunnel.lasersPerSegment = Mathf.RoundToInt(Mathf.Lerp(1f, 3f, t));
             tunnel.laserCoreWidth = Mathf.Lerp(0.018f, 0.008f, t);
@@ -325,6 +365,10 @@ public sealed class ClipSceneTuningWindow : EditorWindow
             tunnel.pipeRunsPerSegment = Mathf.RoundToInt(Mathf.Lerp(1f, 3f, t));
             tunnel.hazeCardsPerSegment = Mathf.RoundToInt(Mathf.Lerp(1f, 4f, t));
             tunnel.hazeCardAlpha = Mathf.Lerp(0.04f, 0.12f, t);
+            tunnel.steamVentsPerSegment = Mathf.RoundToInt(Mathf.Lerp(1f, 4f, t));
+            tunnel.steamBaseRate = Mathf.Lerp(4f, 16f, t);
+            tunnel.steamEnergyBoost = Mathf.Lerp(8f, 24f, t);
+            tunnel.steamPeakBoost = Mathf.Lerp(4f, 16f, t);
             tunnel.maxLateralOffset = Mathf.Lerp(0.35f, 0.95f, t);
             tunnel.maxYaw = Mathf.Lerp(0.8f, 2.2f, t);
             tunnel.clampPathToCenter = true;
@@ -349,6 +393,10 @@ public sealed class ClipSceneTuningWindow : EditorWindow
             director.captionMargin = Vector2.Lerp(new Vector2(138f, 42f), new Vector2(110f, 34f), t);
             director.captionTitleSize = Mathf.Lerp(24f, 30f, t);
             director.captionAuthorSize = Mathf.Lerp(15f, 19f, t);
+            director.captionShowStartTime = 0.25f;
+            director.captionShowEndTime = Mathf.Lerp(9f, 16f, t);
+            director.captionFadeInTime = Mathf.Lerp(0.4f, 1f, t);
+            director.captionFadeOutTime = Mathf.Lerp(0.7f, 1.6f, t);
             director.introDuration = Mathf.Lerp(2.2f, 5.5f, t);
             director.introSpeedMultiplier = Mathf.Lerp(0.8f, 0.55f, t);
             director.cinematicBlend = Mathf.Lerp(0f, 0.04f, t);
